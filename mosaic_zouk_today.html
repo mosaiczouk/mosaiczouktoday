@@ -1,0 +1,2482 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#131724" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="MZ Today" />
+  <meta name="description" content="Mosaic Zouk Today — Daily Zouk picks, rhythms, and live Tokyo schedule." />
+  <title>Mosaic Zouk Today</title>
+
+  <!-- Inline Vector SVG Stained-Glass MZ Favicon (Zero external image requests) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='2' y='2' width='60' height='60' rx='14' fill='%23151926' stroke='%23E6B34B' stroke-width='3'/%3E%3Cpolygon points='9,48 9,16 19,16 19,30 15,48' fill='%237FB885' stroke='%23151926' stroke-width='2'/%3E%3Cpolygon points='19,16 31,31 24,38 19,30' fill='%23E6B34B' stroke='%23151926' stroke-width='2'/%3E%3Cpolygon points='31,31 35,16 35,48 27,48 27,36' fill='%23A36FA8' stroke='%23151926' stroke-width='2'/%3E%3Cpolygon points='38,16 55,16 55,23 44,23' fill='%23D94E3B' stroke='%23151926' stroke-width='2'/%3E%3Cpolygon points='55,23 44,41 38,41 48,23' fill='%234DB8B0' stroke='%23151926' stroke-width='2'/%3E%3Cpolygon points='38,41 55,41 55,48 38,48' fill='%23E6B34B' stroke='%23151926' stroke-width='2'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23151926'/%3E%3Cpolygon points='9,48 9,16 19,16 19,30 15,48' fill='%237FB885' stroke='%23151926' stroke-width='2'/%3E%3Cpolygon points='19,16 31,31 24,38 19,30' fill='%23E6B34B' stroke='%23151926' stroke-width='2'/%3E%3Cpolygon points='31,31 35,16 35,48 27,48 27,36' fill='%23A36FA8' stroke='%23151926' stroke-width='2'/%3E%3Cpolygon points='38,16 55,16 55,23 44,23' fill='%23D94E3B' stroke='%23151926' stroke-width='2'/%3E%3Cpolygon points='55,23 44,41 38,41 48,23' fill='%234DB8B0' stroke='%23151926' stroke-width='2'/%3E%3Cpolygon points='38,41 55,41 55,48 38,48' fill='%23E6B34B' stroke='%23151926' stroke-width='2'/%3E%3C/svg%3E" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =========================================================================
+       1. STAINED-GLASS PALETTE & 4 TIME-OF-DAY ATMOSPHERES
+       ========================================================================= */
+    :root {
+      --gold: #E6B34B;
+      --turquoise: #4DB8B0;
+      --coral: #D94E3B;
+      --purple: #A36FA8;
+      --sage: #7FB885;
+      --cream: #FAF6EC;
+      --lead: #151926;
+
+      /* Default Atmosphere: Night */
+      --bg-grad: linear-gradient(165deg, #131724 0%, #1B2236 52%, #241E35 100%);
+      --card-bg: rgba(25, 31, 49, 0.80);
+      --card-border: rgba(250, 246, 236, 0.14);
+      --text-main: #FAF6EC;
+      --text-muted: rgba(250, 246, 236, 0.65);
+      --tile-off-bg: rgba(250, 246, 236, 0.045);
+      --tile-off-border: rgba(250, 246, 236, 0.095);
+      --pill-bg: rgba(15, 19, 31, 0.56);
+      --shadow-soft: 0 12px 32px rgba(0, 0, 0, 0.36);
+      --event-glow: radial-gradient(circle at 50% 0%, rgba(230, 179, 75, 0.34) 0%, rgba(77, 184, 176, 0.14) 44%, transparent 74%);
+    }
+
+    body[data-atmosphere="morning"] {
+      --bg-grad: linear-gradient(165deg, #FFF7E4 0%, #FAF0D7 50%, #E7F4F1 100%);
+      --card-bg: rgba(255, 253, 248, 0.88);
+      --card-border: rgba(21, 25, 38, 0.11);
+      --text-main: #181D2C;
+      --text-muted: rgba(24, 29, 44, 0.62);
+      --tile-off-bg: rgba(24, 29, 44, 0.035);
+      --tile-off-border: rgba(24, 29, 44, 0.09);
+      --pill-bg: rgba(24, 29, 44, 0.07);
+      --shadow-soft: 0 10px 28px rgba(24, 29, 44, 0.08);
+      --event-glow: radial-gradient(circle at 50% 0%, rgba(230, 179, 75, 0.42) 0%, rgba(217, 78, 59, 0.14) 44%, transparent 74%);
+    }
+
+    body[data-atmosphere="day"] {
+      --bg-grad: linear-gradient(165deg, #FAF6EC 0%, #EDF6F5 55%, #F5EFE6 100%);
+      --card-bg: rgba(255, 255, 255, 0.90);
+      --card-border: rgba(21, 25, 38, 0.10);
+      --text-main: #181D2C;
+      --text-muted: rgba(24, 29, 44, 0.60);
+      --tile-off-bg: rgba(24, 29, 44, 0.03);
+      --tile-off-border: rgba(24, 29, 44, 0.085);
+      --pill-bg: rgba(24, 29, 44, 0.065);
+      --shadow-soft: 0 10px 28px rgba(77, 184, 176, 0.12);
+      --event-glow: radial-gradient(circle at 50% 0%, rgba(230, 179, 75, 0.36) 0%, rgba(77, 184, 176, 0.18) 44%, transparent 74%);
+    }
+
+    body[data-atmosphere="evening"] {
+      --bg-grad: linear-gradient(165deg, #2B213A 0%, #59344B 48%, #B55E4E 100%);
+      --card-bg: rgba(33, 24, 46, 0.74);
+      --card-border: rgba(250, 246, 236, 0.18);
+      --text-main: #FAF6EC;
+      --text-muted: rgba(250, 246, 236, 0.76);
+      --tile-off-bg: rgba(250, 246, 236, 0.07);
+      --tile-off-border: rgba(250, 246, 236, 0.14);
+      --pill-bg: rgba(18, 16, 30, 0.44);
+      --shadow-soft: 0 12px 32px rgba(24, 14, 32, 0.35);
+      --event-glow: radial-gradient(circle at 50% 0%, rgba(230, 179, 75, 0.44) 0%, rgba(217, 78, 59, 0.22) 45%, transparent 74%);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Zen Maru Gothic', sans-serif;
+      background: var(--bg-grad);
+      color: var(--text-main);
+      min-height: 100vh;
+      transition: background 0.75s ease, color 0.45s ease;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .font-en {
+      font-family: 'Outfit', sans-serif;
+    }
+
+    /* Ambient Event-Day Glow & Seasonal Background Overlay */
+    #event-day-glow {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background: var(--event-glow);
+      opacity: 0;
+      transition: opacity 0.75s ease;
+      z-index: 0;
+    }
+    body.event-day-active #event-day-glow {
+      opacity: 1;
+    }
+
+    #seasonal-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    /* Seasonal Floating Particle Animations (60fps GPU transform) */
+    @keyframes driftDown {
+      0% { transform: translate3d(0, -10vh, 0) rotate(0deg); opacity: 0; }
+      12% { opacity: var(--op, 0.55); }
+      88% { opacity: var(--op, 0.55); }
+      100% { transform: translate3d(var(--sway, 24px), 108vh, 0) rotate(var(--rot, 180deg)); opacity: 0; }
+    }
+    @keyframes driftFloat {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(0.85); opacity: 0.2; }
+      50% { transform: translate3d(var(--sway, 12px), -26px, 0) scale(1.2); opacity: var(--op, 0.7); }
+    }
+    .season-particle {
+      position: absolute;
+      will-change: transform, opacity;
+      pointer-events: none;
+    }
+
+    /* Star Mode (5x MZ Emblem Tap Easter Egg) */
+    @keyframes starModeHue {
+      0% { filter: hue-rotate(0deg) saturate(1.25); }
+      100% { filter: hue-rotate(360deg) saturate(1.25); }
+    }
+    body.star-mode-active #mosaic-banner-wrap,
+    body.star-mode-active #mz-emblem-btn {
+      animation: starModeHue 1.1s linear infinite;
+      box-shadow: 0 0 24px rgba(230, 179, 75, 0.9);
+    }
+
+    /* Confetti Layer (Reusable for Star Mode & 4/4 Pocket Tiles) */
+    #confetti-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 70;
+    }
+    @keyframes confettiFall {
+      0% { transform: translate3d(0, 0, 0) rotate(0deg) scale(1); opacity: 1; }
+      100% { transform: translate3d(var(--cx, 40px), var(--cy, 220px), 0) rotate(var(--cr, 360deg)) scale(0.4); opacity: 0; }
+    }
+    .confetti-piece {
+      position: absolute;
+      pointer-events: none;
+      animation: confettiFall var(--cd, 1.3s) cubic-bezier(0.2, 0.8, 0.3, 1) forwards;
+    }
+
+    /* Tactile Nintendo-like Spring Interaction */
+    .tactile {
+      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1),
+                  box-shadow 0.22s ease,
+                  background-color 0.25s ease,
+                  border-color 0.25s ease,
+                  filter 0.22s ease;
+      cursor: pointer;
+      user-select: none;
+    }
+    .tactile:active {
+      transform: scale(0.93);
+    }
+
+    .glass-card {
+      background: var(--card-bg);
+      border: 1.5px solid var(--card-border);
+      box-shadow: var(--shadow-soft);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      transition: background 0.5s ease, border-color 0.5s ease, box-shadow 0.5s ease;
+    }
+
+    /* Stained-Glass Mosaic Sound Bar Tiles */
+    .mosaic-tile {
+      cursor: pointer;
+      transition: filter 0.14s ease, transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+    .mosaic-tile:hover {
+      filter: brightness(1.16);
+    }
+    .mosaic-tile.lit {
+      filter: brightness(1.60) drop-shadow(0 0 9px rgba(230, 179, 75, 0.95));
+      transform: scale(0.95);
+    }
+
+    /* Discovery Shimmer Wave */
+    @keyframes discoveryShimmer {
+      0% { filter: brightness(1); }
+      30% { filter: brightness(1.75) drop-shadow(0 0 18px rgba(230, 179, 75, 0.98)); }
+      65% { filter: brightness(1.35) drop-shadow(0 0 12px rgba(77, 184, 176, 0.88)); }
+      100% { filter: brightness(1); }
+    }
+    .shimmer-celebrate {
+      animation: discoveryShimmer 1.3s ease-in-out;
+    }
+
+    /* Event-Day Calendar Tile Pulse */
+    @keyframes todayPulse {
+      0%, 100% {
+        transform: translateY(0px) scale(1);
+        box-shadow: 0 4px 14px rgba(230, 179, 75, 0.42), 0 0 0 0 rgba(230, 179, 75, 0.65);
+      }
+      50% {
+        transform: translateY(-2px) scale(1.035);
+        box-shadow: 0 8px 24px rgba(230, 179, 75, 0.72), 0 0 0 5px rgba(230, 179, 75, 0);
+      }
+    }
+    .today-event-pulse {
+      animation: todayPulse 2.4s ease-in-out infinite;
+    }
+
+    /* Spotlight Banner Shimmer Sweep */
+    @keyframes lightSweep {
+      0% { transform: translateX(-120%) skewX(-20deg); }
+      100% { transform: translateX(220%) skewX(-20deg); }
+    }
+    .spotlight-sweep::after {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; bottom: 0;
+      width: 45%;
+      background: linear-gradient(90deg, transparent, rgba(250, 246, 236, 0.25), transparent);
+      animation: lightSweep 4.2s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    /* Calendar Tile Styles */
+    .cal-tile-night {
+      background: linear-gradient(140deg, #4DB8B0 0%, #308785 52%, #A36FA8 100%);
+      border: 1.8px solid var(--lead);
+      color: #FAF6EC;
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.30), 0 3px 8px rgba(15, 19, 31, 0.22);
+    }
+    .cal-tile-afternoon {
+      background: linear-gradient(140deg, #E6B34B 0%, #D94E3B 100%);
+      border: 1.8px solid var(--lead);
+      color: #FAF6EC;
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.35), 0 3px 8px rgba(15, 19, 31, 0.20);
+    }
+    .cal-tile-special {
+      background: linear-gradient(140deg, #E6B34B 0%, #D94E3B 55%, #A36FA8 100%);
+      border: 2px solid #FAF6EC;
+      color: #FAF6EC;
+      box-shadow: 0 0 12px rgba(230, 179, 75, 0.55), inset 0 1px 2px rgba(255, 255, 255, 0.45);
+    }
+    .cal-tile-tentative {
+      background: linear-gradient(140deg, rgba(77, 184, 176, 0.24) 0%, rgba(163, 111, 168, 0.24) 100%);
+      border: 1.5px dashed #4DB8B0;
+      color: var(--text-main);
+    }
+    .cal-tile-off {
+      background: var(--tile-off-bg);
+      border: 1.5px solid var(--tile-off-border);
+      color: var(--text-muted);
+    }
+
+    /* Pocket Tile Active Glow */
+    .pocket-lit {
+      background: linear-gradient(135deg, rgba(230, 179, 75, 0.24), rgba(77, 184, 176, 0.24)) !important;
+      border-color: var(--gold) !important;
+      box-shadow: 0 0 16px rgba(230, 179, 75, 0.34);
+    }
+
+    /* Treasure Chest Reveal Flash inside Event Modal */
+    @keyframes treasureBurst {
+      0% { opacity: 0.95; transform: scale(0.5); }
+      100% { opacity: 0; transform: scale(1.7); }
+    }
+    .treasure-burst-ring {
+      animation: treasureBurst 0.85s ease-out forwards;
+    }
+
+    @keyframes modalSparkleFloat {
+      0%, 100% { transform: translateY(0) scale(0.8); opacity: 0.35; }
+      50% { transform: translateY(-8px) scale(1.15); opacity: 1; }
+    }
+    .modal-sparkle {
+      animation: modalSparkleFloat var(--sd, 2.2s) ease-in-out infinite;
+      animation-delay: var(--sdel, 0s);
+    }
+
+    /* Floating Easter Toast */
+    #easter-toast {
+      position: fixed;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-80px);
+      z-index: 80;
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.3s ease;
+      opacity: 0;
+      pointer-events: none;
+    }
+    #easter-toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    /* Bottom Sheet */
+    .sheet-backdrop {
+      transition: opacity 0.26s ease;
+    }
+    .sheet-panel {
+      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* IG 4:5 Poster Frame */
+    .ig-poster {
+      aspect-ratio: 4 / 5;
+      background: linear-gradient(160deg, #131724 0%, #1B2236 52%, #241E35 100%);
+      color: #FAF6EC;
+      border: 3px solid #151926;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    }
+  </style>
+</head>
+<body data-atmosphere="night" class="antialiased selection:bg-[#E6B34B]/30">
+
+  <!-- Background Layers (Zero pointer blocking) -->
+  <div id="event-day-glow"></div>
+  <div id="seasonal-layer" aria-hidden="true"></div>
+  <div id="confetti-layer" aria-hidden="true"></div>
+
+  <!-- Easter Egg Toast -->
+  <div id="easter-toast" class="px-4 py-2 rounded-full bg-[#151926]/95 text-[#FAF6EC] border border-[#E6B34B] shadow-xl text-xs font-bold flex items-center gap-2 whitespace-nowrap">
+    <span id="easter-toast-text">✨ Stained Glass Resonance</span>
+  </div>
+
+  <!-- ==================== MAIN APP SHELL ==================== -->
+  <div id="main-app" class="relative z-10 max-w-md mx-auto px-3.5 pt-4 pb-8">
+
+    <!-- ==========================================================
+         1. HEADER
+         ========================================================== -->
+    <header id="app-header" class="mb-3">
+      <div class="flex items-center justify-between gap-2 mb-2.5">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <!-- Vector Stained-Glass MZ Emblem (Rapid 5x tap = Star Mode Easter Egg!) -->
+          <button id="mz-emblem-btn" class="tactile shrink-0 rounded-2xl focus:outline-none relative" aria-label="Mosaic Zouk Emblem">
+            <svg width="42" height="42" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" class="drop-shadow-md">
+              <rect x="2" y="2" width="60" height="60" rx="14" fill="#151926" stroke="#E6B34B" stroke-width="2.2"/>
+              <polygon points="9,48 9,16 19,16 19,30 15,48" fill="#7FB885" stroke="#151926" stroke-width="2" stroke-linejoin="round"/>
+              <polygon points="19,16 31,31 24,38 19,30" fill="#E6B34B" stroke="#151926" stroke-width="2" stroke-linejoin="round"/>
+              <polygon points="31,31 35,16 35,48 27,48 27,36" fill="#A36FA8" stroke="#151926" stroke-width="2" stroke-linejoin="round"/>
+              <polygon points="38,16 55,16 55,23 44,23" fill="#D94E3B" stroke="#151926" stroke-width="2" stroke-linejoin="round"/>
+              <polygon points="55,23 44,41 38,41 48,23" fill="#4DB8B0" stroke="#151926" stroke-width="2" stroke-linejoin="round"/>
+              <polygon points="38,41 55,41 55,48 38,48" fill="#E6B34B" stroke="#151926" stroke-width="2" stroke-linejoin="round"/>
+            </svg>
+          </button>
+
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5">
+              <h1 class="font-en font-extrabold text-[17px] leading-tight tracking-tight truncate">
+                Mosaic Zouk <span class="text-[#E6B34B]">Today</span>
+              </h1>
+              <!-- Seasonal Micro-Accent (Auto-managed by SeasonalEngine) -->
+              <span id="seasonal-header-accent" class="shrink-0 inline-flex items-center" aria-hidden="true"></span>
+            </div>
+            <p id="today-date-label" class="text-[11px] opacity-75 tracking-wide truncate"></p>
+          </div>
+        </div>
+
+        <!-- Clean Right Utility Buttons (Zero wrapping/overflow on 360px screens) -->
+        <div class="flex items-center gap-1.5 shrink-0">
+          <!-- Sound Mute / Unmute -->
+          <button id="mute-btn" class="tactile w-8 h-8 rounded-full flex items-center justify-center glass-card" title="サウンド ON/OFF" aria-label="サウンド切替">
+            <svg id="mute-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+            </svg>
+          </button>
+
+          <!-- Atmosphere Cycle (Morning / Day / Evening / Night) -->
+          <button id="atmosphere-btn" class="tactile w-8 h-8 rounded-full flex items-center justify-center glass-card" title="時間帯・テーマ切替" aria-label="テーマ切替">
+            <svg id="atmosphere-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+          </button>
+
+          <!-- IG 4:5 Poster Button (Compact icon-first pill) -->
+          <button id="ig-mode-btn" class="tactile w-8 h-8 rounded-full glass-card flex items-center justify-center border border-[#4DB8B0]/55" title="Instagram 4:5 ポスターモード" aria-label="Instagram ポスターモード">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#4DB8B0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- ==========================================================
+           2. INTERACTIVE 12-POLYGON STAINED-GLASS MOSAIC SOUND BAR
+           ========================================================== -->
+      <div id="mosaic-banner-wrap" class="relative rounded-2xl overflow-hidden border-2 border-[#151926] shadow-md mb-2">
+        <svg id="mosaic-banner" viewBox="0 0 420 48" class="w-full h-12 block" preserveAspectRatio="none" role="group" aria-label="Interactive Stained-Glass Mosaic Sound Bar">
+          <polygon class="mosaic-tile" data-tile="0" data-zouk="boom" data-note="0" points="0,0 42,0 30,48 0,48" fill="#4DB8B0" stroke="#151926" stroke-width="2.5"/>
+          <polygon class="mosaic-tile" data-tile="1" data-zouk="chick" data-note="1" points="42,0 84,0 70,25 30,48" fill="#E6B34B" stroke="#151926" stroke-width="2.5"/>
+          <polygon class="mosaic-tile" data-tile="2" data-zouk="chick2" data-note="2" points="30,48 70,25 106,48" fill="#A36FA8" stroke="#151926" stroke-width="2.5"/>
+          <polygon class="mosaic-tile" data-tile="3" data-zouk="ponLow" data-note="3" points="84,0 134,0 120,29 70,25" fill="#D94E3B" stroke="#151926" stroke-width="2.5"/>
+          <polygon class="mosaic-tile" data-tile="4" data-zouk="ponHigh" data-note="4" points="70,25 120,29 150,48 106,48" fill="#7FB885" stroke="#151926" stroke-width="2.5"/>
+          <polygon class="mosaic-tile" data-tile="5" data-zouk="boom" data-note="5" points="134,0 192,0 176,48 150,48 120,29" fill="#E6B34B" stroke="#151926" stroke-width="2.5"/>
+          <polygon class="mosaic-tile" data-tile="6" data-zouk="chick" data-note="6" points="192,0 242,0 226,25 176,48" fill="#A36FA8" stroke="#151926" stroke-width="2.5"/>
+          <polygon class="mosaic-tile" data-tile="7" data-zouk="chick2" data-note="7" points="176,48 226,25 260,48" fill="#D94E3B" stroke="#151926" stroke-width="2.5"/>
+          <polygon class="mosaic-tile" data-tile="8" data-zouk="ponLow" data-note="0" points="242,0 298,0 282,28 226,25" fill="#4DB8B0" stroke="#151926" stroke-width="2.5"/>
+          <polygon class="mosaic-tile" data-tile="9" data-zouk="ponHigh" data-note="2" points="226,25 282,28 316,48 260,48" fill="#7FB885" stroke="#151926" stroke-width="2.5"/>
+          <polygon class="mosaic-tile" data-tile="10" data-zouk="boom" data-note="4" points="298,0 362,0 344,31 282,28" fill="#E6B34B" stroke="#151926" stroke-width="2.5"/>
+          <polygon class="mosaic-tile" data-tile="11" data-zouk="chick" data-note="5" points="362,0 420,0 420,48 316,48 282,28 344,31" fill="#D94E3B" stroke="#151926" stroke-width="2.5"/>
+        </svg>
+
+        <!-- Discovery Shimmer Overlay -->
+        <div id="discovery-sparkle" class="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 flex items-center justify-center bg-gradient-to-r from-transparent via-[#E6B34B]/40 to-transparent">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="#FAF6EC" class="animate-ping">
+            <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Compact, Minimal Playful Audio Controls -->
+      <div class="flex items-center justify-between gap-1 flex-wrap">
+        <div class="flex items-center gap-1 min-w-0">
+          <!-- Play / Stop Groove -->
+          <button id="groove-play-btn" class="tactile h-7 px-2.5 rounded-full glass-card text-[10.5px] font-en font-bold flex items-center justify-center border border-[#E6B34B]/50 shrink-0" aria-label="Groove Play/Stop">
+            <span id="groove-play-symbol" class="text-[#E6B34B] text-[10px]">▶</span>
+          </button>
+
+          <!-- Pattern Cycle Pill -->
+          <button id="groove-pattern-btn" class="tactile h-7 px-2.5 rounded-full text-[10.5px] font-en font-bold truncate max-w-[140px]" style="background: var(--pill-bg);">
+            Boom-Chick-Chick
+          </button>
+        </div>
+
+        <div class="flex items-center gap-1 shrink-0">
+          <!-- 5 Sound Kits Cycle (Classic / Glass / Wood / Harp / Retro) -->
+          <button id="kit-btn" class="tactile h-7 px-2 rounded-full text-[10px] font-en font-bold border border-[#4DB8B0]/45 whitespace-nowrap" style="background: var(--pill-bg);" title="音色キット切替">
+            Classic
+          </button>
+
+          <!-- BPM Toggle (74 / 62) -->
+          <button id="tempo-btn" class="tactile h-7 px-2 rounded-full text-[10px] font-en font-bold whitespace-nowrap" style="background: var(--pill-bg);" title="テンポ切替">
+            74
+          </button>
+
+          <!-- Kalimba Free-Play Toggle -->
+          <button id="kalimba-btn" class="tactile h-7 px-2 rounded-full text-[10px] font-en font-bold whitespace-nowrap opacity-75" style="background: var(--pill-bg);" title="カリンバ自由演奏モード">
+            Kalimba
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- ==========================================================
+         3. SPOTLIGHT BANNER (BETWEEN SOUND BAR & CALENDAR)
+         ========================================================== -->
+    <section id="spotlight-banner" class="mb-3.5" aria-live="polite">
+      <!-- Rendered dynamically: Event Day / Eve / Normal Countdown Pill -->
+    </section>
+
+    <!-- ==========================================================
+         4. EVENT CALENDAR SECTION
+         ========================================================== -->
+    <section class="glass-card rounded-3xl p-3.5 mb-4">
+      <!-- Top Controls: 4-Week vs Monthly -->
+      <div class="flex items-center justify-between gap-2 mb-2.5">
+        <div class="inline-flex p-1 rounded-full shrink-0" style="background: var(--pill-bg);">
+          <button id="view-4w-btn" class="tactile px-2.5 py-1 rounded-full text-[11px] font-bold bg-[#E6B34B] text-[#151926] shadow-sm whitespace-nowrap">
+            これから4週間
+          </button>
+          <button id="view-month-btn" class="tactile px-2.5 py-1 rounded-full text-[11px] font-bold opacity-70 whitespace-nowrap">
+            月間カレンダー
+          </button>
+        </div>
+
+        <!-- Month Navigation (Visible in Monthly View) -->
+        <div id="month-nav" class="hidden items-center gap-1 shrink-0">
+          <button id="prev-month-btn" class="tactile w-7 h-7 rounded-full flex items-center justify-center" style="background: var(--pill-bg);" aria-label="前の月">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+          <span id="month-label" class="font-en font-bold text-xs min-w-[54px] text-center"></span>
+          <button id="next-month-btn" class="tactile w-7 h-7 rounded-full flex items-center justify-center" style="background: var(--pill-bg);" aria-label="次の月">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Compact Legend -->
+      <div class="flex items-center justify-between text-[10px] opacity-85 mb-2 px-0.5 flex-wrap gap-1">
+        <div class="flex items-center gap-2 font-bold">
+          <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-[#E6B34B] border border-[#151926] inline-block"></span>午後</span>
+          <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-[#4DB8B0] border border-[#151926] inline-block"></span>夜</span>
+          <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm border border-dashed border-[#4DB8B0] inline-block"></span>調整中</span>
+          <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-gradient-to-br from-[#E6B34B] to-[#A36FA8] border border-white/80 inline-block"></span>Special</span>
+        </div>
+        <span id="calendar-range-label" class="font-en text-[10px] opacity-65"></span>
+      </div>
+
+      <!-- Weekday Headers -->
+      <div class="grid grid-cols-7 gap-1 mb-1.5 text-center text-[10px] font-en font-bold opacity-55">
+        <div class="text-[#D94E3B]">SUN</div>
+        <div>MON</div>
+        <div>TUE</div>
+        <div>WED</div>
+        <div>THU</div>
+        <div>FRI</div>
+        <div class="text-[#4DB8B0]">SAT</div>
+      </div>
+
+      <!-- Calendar Grid -->
+      <div id="calendar-grid" class="grid grid-cols-7 gap-1">
+        <!-- Rendered dynamically -->
+      </div>
+
+      <!-- Google Sheets Sync Status Footer -->
+      <div class="mt-3 pt-2.5 border-t flex items-center justify-between gap-2 text-[10px]" style="border-color: var(--tile-off-border);">
+        <div class="flex items-center gap-1.5 opacity-80 min-w-0">
+          <span id="sync-dot" class="w-2 h-2 rounded-full bg-[#7FB885] shrink-0"></span>
+          <span id="sync-status-text" class="truncate">内蔵データ表示中（スプレッドシート連携対応）</span>
+        </div>
+        <button id="sync-info-btn" class="tactile font-bold text-[#4DB8B0] underline underline-offset-2 shrink-0">連携設定</button>
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         5. TODAY'S PIECE SECTION
+         ========================================================== -->
+    <section class="glass-card rounded-3xl p-4 mb-4">
+      <div class="flex items-center justify-between gap-2 mb-3">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="w-2.5 h-2.5 rounded-full bg-[#E6B34B] shrink-0"></span>
+          <h2 class="text-xs font-bold tracking-wide truncate">
+            今日のピース <span class="font-en font-medium opacity-55 text-[10px] ml-1">TODAY'S PIECE</span>
+          </h2>
+        </div>
+        <span id="daily-piece-date-tag" class="font-en text-[10px] opacity-60 font-bold shrink-0"></span>
+      </div>
+
+      <div class="space-y-3">
+        <!-- Today's Recommended Zouk Track (YouTube) -->
+        <div class="rounded-2xl p-3 flex items-center justify-between gap-3" style="background: var(--tile-off-bg); border: 1.5px solid var(--tile-off-border);">
+          <div class="min-w-0">
+            <p class="text-[10px] font-bold text-[#D94E3B] mb-0.5 flex items-center gap-1">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="#D94E3B"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
+              <span>Today's Track</span>
+            </p>
+            <p id="daily-song-title" class="text-sm font-bold truncate"></p>
+            <p id="daily-song-artist" class="text-[11px] opacity-65 truncate"></p>
+          </div>
+          <a id="daily-song-link" href="#" target="_blank" rel="noopener noreferrer" class="tactile shrink-0 px-3 py-2 rounded-xl bg-[#D94E3B] text-[#FAF6EC] text-xs font-en font-bold flex items-center gap-1.5 border border-[#151926] shadow-sm">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            <span>YouTube</span>
+          </a>
+        </div>
+
+        <!-- Today's Recommended Reels (2 Fixed Daily Picks) -->
+        <div class="rounded-2xl p-3" style="background: var(--tile-off-bg); border: 1.5px solid var(--tile-off-border);">
+          <div class="flex items-center justify-between mb-2">
+            <p class="text-[10px] font-bold text-[#4DB8B0] flex items-center gap-1">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#4DB8B0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+                <polygon points="10 8 16 12 10 16 10 8" fill="#4DB8B0"/>
+              </svg>
+              <span>Today's Reels</span>
+            </p>
+            <span class="text-[9.5px] opacity-60">毎日0時更新</span>
+          </div>
+          <div id="daily-reels-grid" class="grid grid-cols-2 gap-2">
+            <!-- Rendered dynamically -->
+          </div>
+        </div>
+
+        <!-- Today's Mindful One-Point Tip -->
+        <div class="rounded-2xl p-3" style="background: var(--tile-off-bg); border: 1.5px solid var(--tile-off-border);">
+          <div class="flex items-center gap-2 mb-1">
+            <span id="daily-tip-category" class="text-[9.5px] font-bold px-2 py-0.5 rounded-full bg-[#A36FA8]/20 text-[#A36FA8] border border-[#A36FA8]/35"></span>
+            <span class="text-[10px] opacity-60 font-bold">今日のワンポイント</span>
+          </div>
+          <p id="daily-tip-text" class="text-xs leading-relaxed opacity-90"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         6. POCKET TILES (COLLAPSIBLE PREP AREA — BOTTOM)
+         ========================================================== -->
+    <section id="pocket-section" class="glass-card rounded-3xl p-4 mb-5 transition-all duration-500">
+      <!-- Rendered dynamically -->
+    </section>
+
+    <!-- ==========================================================
+         7. DISCREET OWNER PREVIEW DRAWER (COLLAPSED BY DEFAULT)
+         ========================================================== -->
+    <footer class="text-center">
+      <button id="owner-drawer-toggle" class="tactile inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[10px] opacity-55 hover:opacity-90 font-bold" style="background: var(--pill-bg);">
+        <span>⚙️ オーナー確認パネル（演出・季節テスト）</span>
+        <span id="owner-drawer-arrow">▼</span>
+      </button>
+
+      <div id="owner-drawer-body" class="hidden mt-2.5 glass-card rounded-2xl p-3 text-left space-y-2.5">
+        <div>
+          <p class="text-[10px] font-bold opacity-70 mb-1.5">イベント演出シミュレーション</p>
+          <div id="sim-timing-pills" class="flex flex-wrap gap-1.5">
+            <button data-sim-timing="auto" class="tactile px-2.5 py-1 rounded-full text-[10px] font-bold">実日付(自動)</button>
+            <button data-sim-timing="eve-studio" class="tactile px-2.5 py-1 rounded-full text-[10px] font-bold">前日(スタジオ)</button>
+            <button data-sim-timing="eve-club" class="tactile px-2.5 py-1 rounded-full text-[10px] font-bold">前日(クラブ)</button>
+            <button data-sim-timing="dayof" class="tactile px-2.5 py-1 rounded-full text-[10px] font-bold">当日演出</button>
+          </div>
+        </div>
+
+        <div>
+          <p class="text-[10px] font-bold opacity-70 mb-1.5">季節エフェクトテスト（毎年自動切替）</p>
+          <div id="sim-season-pills" class="flex flex-wrap gap-1.5">
+            <button data-sim-season="auto" class="tactile px-2.5 py-1 rounded-full text-[10px] font-bold">実日付(自動)</button>
+            <button data-sim-season="christmas" class="tactile px-2.5 py-1 rounded-full text-[10px] font-bold">X'mas(〜12/25)</button>
+            <button data-sim-season="yearend" class="tactile px-2.5 py-1 rounded-full text-[10px] font-bold">大晦日(12/26〜31)</button>
+            <button data-sim-season="newyear" class="tactile px-2.5 py-1 rounded-full text-[10px] font-bold">お正月(1/1〜15)</button>
+            <button data-sim-season="standard" class="tactile px-2.5 py-1 rounded-full text-[10px] font-bold">通常</button>
+          </div>
+        </div>
+
+        <div class="pt-1 border-t flex items-center justify-between gap-2" style="border-color: var(--tile-off-border);">
+          <button id="next-piece-preview-btn" class="tactile px-3 py-1.5 rounded-full text-[10.5px] font-bold bg-[#4DB8B0]/20 text-[#4DB8B0] border border-[#4DB8B0]/40">
+            🎲 翌日ピース確認
+          </button>
+          <span class="font-en text-[9.5px] opacity-50">Mosaic Zouk Today PWA</span>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- ==================== EXCITING TREASURE-CHEST EVENT DETAIL SHEET ==================== -->
+  <div id="event-sheet" class="fixed inset-0 z-40 hidden items-end justify-center">
+    <div id="sheet-backdrop" class="sheet-backdrop fixed inset-0 bg-black/60 backdrop-blur-xs opacity-0"></div>
+    <div id="sheet-panel" class="sheet-panel relative z-10 w-full max-w-md rounded-t-3xl p-5 pb-8 translate-y-full border-t-2 border-[#E6B34B]/65 max-h-[84vh] overflow-y-auto overflow-x-hidden" style="background: linear-gradient(180deg, #1D2338 0%, #131724 100%); color: #FAF6EC;">
+      <!-- Treasure Chest Light Burst & Floating Sparkles -->
+      <div id="sheet-treasure-fx" class="pointer-events-none absolute top-0 left-0 right-0 h-28 overflow-hidden">
+        <div id="sheet-burst-ring" class="absolute -top-10 left-1/2 -translate-x-1/2 w-48 h-48 rounded-full bg-radial from-[#E6B34B]/45 to-transparent" style="background: radial-gradient(circle, rgba(230,179,75,0.45) 0%, rgba(77,184,176,0.18) 45%, transparent 72%);"></div>
+        <svg class="modal-sparkle absolute top-4 left-7 text-[#E6B34B]" style="--sd:2.1s;--sdel:0s;" width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z"/></svg>
+        <svg class="modal-sparkle absolute top-8 right-12 text-[#4DB8B0]" style="--sd:2.6s;--sdel:0.4s;" width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z"/></svg>
+        <svg class="modal-sparkle absolute top-3 right-28 text-[#FAF6EC]" style="--sd:1.9s;--sdel:0.8s;" width="8" height="8" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z"/></svg>
+      </div>
+
+      <div class="relative z-10">
+        <div class="w-10 h-1 rounded-full bg-white/25 mx-auto mb-3.5"></div>
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span id="sheet-date-heading" class="font-en text-sm font-extrabold text-[#E6B34B]"></span>
+            <span id="sheet-countdown-badge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#E6B34B]/20 text-[#E6B34B] border border-[#E6B34B]/40"></span>
+          </div>
+          <button id="sheet-close-btn" class="tactile px-3 py-1 rounded-full bg-white/10 text-xs font-bold shrink-0">閉じる</button>
+        </div>
+
+        <div id="sheet-events-list" class="space-y-3.5">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== GOOGLE SHEETS SYNC INFO MODAL ==================== -->
+  <div id="sync-modal" class="fixed inset-0 z-40 hidden items-center justify-center p-4">
+    <div id="sync-backdrop" class="fixed inset-0 bg-black/65 backdrop-blur-xs"></div>
+    <div class="relative z-10 w-full max-w-sm rounded-3xl p-5 border border-[#4DB8B0]/45 shadow-2xl" style="background: #151926; color: #FAF6EC;">
+      <div class="flex items-center justify-between mb-2">
+        <h3 class="text-sm font-bold text-[#4DB8B0]">Googleスプレッドシート CSV連携</h3>
+        <span id="sync-modal-badge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white/10"></span>
+      </div>
+      <p class="text-xs leading-relaxed opacity-85 mb-3">
+        スプレッドシートを「ウェブに公開（CSV）」し、このファイルの <code class="px-1.5 py-0.5 rounded bg-white/10 font-en text-[#E6B34B]">DATA_CONFIG.eventsCsvUrl</code> に貼り付けるだけで、スマホ更新が自動反映されます（1時間キャッシュ＋即時描画）。
+      </p>
+      <div class="rounded-xl p-3 bg-black/40 text-[10px] font-en opacity-90 leading-relaxed mb-3.5 overflow-x-auto">
+        <p class="text-[#E6B34B] font-bold mb-1">CSV 1行目（ヘッダー列）:</p>
+        <code>date,slot,title,status,venue,place,note,fb,special</code>
+        <p class="text-white/60 mt-1.5 font-sans">
+          • venue: <code>studio_socks</code> / <code>club_shoes</code> / <code>tbd</code><br/>
+          • status: <code>confirmed</code> / <code>tentative</code><br/>
+          • special: <code>true</code>（大晦日等の特別枠）
+        </p>
+      </div>
+      <div class="flex gap-2">
+        <button id="sync-refresh-btn" class="tactile flex-1 py-2.5 rounded-xl bg-[#E6B34B] text-[#151926] text-xs font-bold">今すぐ再読込</button>
+        <button id="sync-close-btn" class="tactile px-4 py-2.5 rounded-xl bg-white/10 text-xs font-bold">閉じる</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== INSTAGRAM 4:5 SCREENSHOT POSTER MODE ==================== -->
+  <div id="ig-mode-overlay" class="fixed inset-0 z-50 hidden flex-col items-center justify-center p-4 bg-[#0B0E17]/95 backdrop-blur-md">
+    <div class="ig-poster w-full max-w-[386px] rounded-3xl p-4 flex flex-col justify-between relative overflow-hidden">
+      <!-- Top Stained-Glass Bar -->
+      <svg viewBox="0 0 400 18" class="absolute top-0 left-0 w-full h-3.5" preserveAspectRatio="none">
+        <polygon points="0,0 80,0 65,18 0,18" fill="#4DB8B0" stroke="#151926" stroke-width="2"/>
+        <polygon points="80,0 165,0 150,18 65,18" fill="#E6B34B" stroke="#151926" stroke-width="2"/>
+        <polygon points="165,0 245,0 230,18 150,18" fill="#D94E3B" stroke="#151926" stroke-width="2"/>
+        <polygon points="245,0 325,0 310,18 230,18" fill="#A36FA8" stroke="#151926" stroke-width="2"/>
+        <polygon points="325,0 400,0 400,18 310,18" fill="#7FB885" stroke="#151926" stroke-width="2"/>
+      </svg>
+
+      <!-- Poster Header -->
+      <div class="pt-2.5 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2 min-w-0">
+          <svg width="34" height="34" viewBox="0 0 64 64" fill="none" class="shrink-0">
+            <rect x="2" y="2" width="60" height="60" rx="14" fill="#151926" stroke="#E6B34B" stroke-width="2.2"/>
+            <polygon points="9,48 9,16 19,16 19,30 15,48" fill="#7FB885" stroke="#151926" stroke-width="2"/>
+            <polygon points="19,16 31,31 24,38 19,30" fill="#E6B34B" stroke="#151926" stroke-width="2"/>
+            <polygon points="31,31 35,16 35,48 27,48 27,36" fill="#A36FA8" stroke="#151926" stroke-width="2"/>
+            <polygon points="38,16 55,16 55,23 44,23" fill="#D94E3B" stroke="#151926" stroke-width="2"/>
+            <polygon points="55,23 44,41 38,41 48,23" fill="#4DB8B0" stroke="#151926" stroke-width="2"/>
+            <polygon points="38,41 55,41 55,48 38,48" fill="#E6B34B" stroke="#151926" stroke-width="2"/>
+          </svg>
+          <div class="min-w-0">
+            <p class="font-en font-extrabold text-[15px] leading-none truncate">Mosaic Zouk</p>
+            <p id="ig-schedule-subtitle" class="font-en text-[10.5px] text-[#E6B34B] font-bold mt-0.5 tracking-wide truncate">NEXT 4 WEEKS · TOKYO</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-1.5 text-[9.5px] font-en font-bold shrink-0">
+          <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-sm bg-[#E6B34B] inline-block"></span>Day</span>
+          <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-sm bg-[#4DB8B0] inline-block"></span>Night</span>
+          <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-sm border border-dashed border-[#4DB8B0] inline-block"></span>TBC</span>
+        </div>
+      </div>
+
+      <!-- Poster Calendar Grid -->
+      <div class="my-auto py-1">
+        <div class="grid grid-cols-7 gap-1 mb-1 text-center text-[9px] font-en font-bold opacity-55">
+          <div class="text-[#D94E3B]">SUN</div><div>MON</div><div>TUE</div><div>WED</div><div>THU</div><div>FRI</div><div class="text-[#4DB8B0]">SAT</div>
+        </div>
+        <div id="ig-calendar-grid" class="grid grid-cols-7 gap-1">
+          <!-- Rendered cleanly by JS -->
+        </div>
+      </div>
+
+      <!-- Poster Footer -->
+      <div class="pt-2 border-t border-white/15 flex items-center justify-between gap-2 text-[9.5px] font-en">
+        <span class="opacity-85 truncate">Daily Zouk picks &amp; live schedule — Link in bio</span>
+        <span class="font-extrabold text-[#E6B34B] shrink-0">Mosaic Zouk Today</span>
+      </div>
+    </div>
+
+    <button id="ig-exit-btn" class="tactile mt-4 px-6 py-2.5 rounded-full bg-white/15 text-[#FAF6EC] text-xs font-bold border border-white/25 backdrop-blur-md">
+      閉じる
+    </button>
+  </div>
+
+  <script>
+    /**
+     * =========================================================================
+     * 0. オーナー編集エリア（Googleスプレッドシート連携 & 内蔵イベントデータ）
+     * =========================================================================
+     */
+    const DATA_CONFIG = {
+      // ★ Googleスプレッドシートを「ウェブに公開（CSV）」したURLを貼ると自動同期に切り替わります。
+      // 空文字 '' のままなら、すぐ下の DEFAULT_EVENTS が即座に表示されます。
+      eventsCsvUrl: '',
+      cacheKey: 'mosaic_zouk_events_cache_v1',
+      cacheTtlMs: 60 * 60 * 1000 // 1時間キャッシュ（Stale-While-Revalidate方式）
+    };
+
+    // 内蔵スケジュール（2026年12月・2027年1月）
+    // ※ Google Sheets未設定時やオフライン時のフォールバックとして即座に表示されます
+    const DEFAULT_EVENTS = [
+      {
+        date: '2026-12-10',
+        slot: '夜',
+        title: 'Zouk Heaven by Mosaic Zouk',
+        status: 'confirmed',
+        venue: 'studio_socks',
+        place: 'Tokyo',
+        note: '第2木曜レギュラー。心地よいアブラッソと音遊びの夜。',
+        fb: 'https://www.facebook.com/events/',
+        special: false
+      },
+      {
+        date: '2026-12-15',
+        slot: '夜',
+        title: 'Zouk Tuesday',
+        status: 'confirmed',
+        venue: 'studio_socks',
+        place: 'Tokyo',
+        note: '第3火曜のカジュアルZoukナイト。仕事帰りにもふらっとどうぞ。',
+        fb: 'https://www.facebook.com/events/',
+        special: false
+      },
+      {
+        date: '2026-12-19',
+        slot: '夜',
+        title: 'Zouk Heaven by Mosaic Zouk',
+        status: 'confirmed',
+        venue: 'studio_socks',
+        place: 'Tokyo',
+        note: '第3土曜のスペシャルナイト。ゆったり踊れるロングソーシャル。',
+        fb: 'https://www.facebook.com/events/',
+        special: false
+      },
+      {
+        date: '2026-12-31',
+        slot: '夜',
+        title: 'Zouk Heaven 2026 SAYONARA',
+        status: 'confirmed',
+        venue: 'club_shoes',
+        place: 'Tokyo',
+        note: '2026年を締めくくる大晦日スペシャル！今年の感謝を込めて踊り納め。',
+        fb: 'https://www.facebook.com/events/',
+        special: true
+      },
+      {
+        date: '2027-01-14',
+        slot: '夜',
+        title: 'Zouk Heaven by Mosaic Zouk',
+        status: 'confirmed',
+        venue: 'studio_socks',
+        place: 'Tokyo',
+        note: '2027年最初の木曜Zouk Heaven。',
+        fb: 'https://www.facebook.com/events/',
+        special: false
+      },
+      {
+        date: '2027-01-16',
+        slot: '夜',
+        title: 'Zouk Heaven by Mosaic Zouk',
+        status: 'confirmed',
+        venue: 'studio_socks',
+        place: 'Tokyo',
+        note: '1月の第3土曜レギュラーナイト。',
+        fb: 'https://www.facebook.com/events/',
+        special: false
+      },
+      {
+        date: '2027-01-19',
+        slot: '夜',
+        title: 'Zouk Tuesday',
+        status: 'confirmed',
+        venue: 'studio_socks',
+        place: 'Tokyo',
+        note: '1月の第3火曜Zouk Tuesday。',
+        fb: 'https://www.facebook.com/events/',
+        special: false
+      },
+      {
+        date: '2027-01-28',
+        slot: '夜',
+        title: 'Zouk Heaven by Mosaic Zouk',
+        status: 'confirmed',
+        venue: 'studio_socks',
+        place: 'Tokyo',
+        note: '1月の第4木曜レギュラーナイト。',
+        fb: 'https://www.facebook.com/events/',
+        special: false
+      }
+    ];
+
+    // 会場タイプ別の自動ガイド（初心者でも構えず来られる言葉設計）
+    const VENUE_GUIDES = {
+      studio_socks: {
+        badge: 'スタジオ（靴下OK・裸足NG）',
+        reassurance: '専用シューズ不要・靴下OK（※裸足NG）＆受付用の現金だけでふらっと参加できます。',
+        feetTitle: '靴下 / 室内履き (裸足NG)'
+      },
+      club_shoes: {
+        badge: 'クラブ（外履き・私服OK）',
+        reassurance: 'そのままの外履き・私服でOK！エントランス用の現金だけポケットに入れてどうぞ。',
+        feetTitle: '外履き・私服のままでOK'
+      },
+      tbd: {
+        badge: '会場調整中',
+        reassurance: '会場タイプが決まり次第、こちらとFacebookイベントページでお知らせします。',
+        feetTitle: '会場確定後にご案内'
+      }
+    };
+
+    // 日替わりピース（同じ日に開けば全ユーザー共通の内容が表示される）
+    const DAILY_SONGS = [
+      { title: 'Respira (Brazilian Zouk Mix)', artist: 'Kaysha / DJ Kakah Selection', url: 'https://www.youtube.com/results?search_query=Respira+Kaysha+Brazilian+Zouk' },
+      { title: 'Saudade Slow Flow (Acoustic Zouk)', artist: 'Zouk Vibes Studio', url: 'https://www.youtube.com/results?search_query=Brazilian+Zouk+Acoustic+Slow+Flow' },
+      { title: 'Noite de Abraço (Smooth Zouk Mix)', artist: 'Rio to Tokyo Zouk', url: 'https://www.youtube.com/results?search_query=Brazilian+Zouk+Smooth+Mix' },
+      { title: 'Vem Dançar (Midnight Zouk Edit)', artist: 'DJ Mafie Zouker Selection', url: 'https://www.youtube.com/results?search_query=DJ+Mafie+Zouker+Brazilian+Zouk' }
+    ];
+
+    const DAILY_REELS = [
+      { kind: 'mosaic', title: '呼吸が重なるアブラッソ', creator: '@mosaiczouk', comment: '', url: 'https://www.instagram.com/reels/' },
+      { kind: 'respect', title: 'Slow Flow Musicality', creator: '@robinson_larissa', comment: '0:08の間の取り方が最高に心地いい。', url: 'https://www.instagram.com/reels/' },
+      { kind: 'respect', title: 'Basic Only Groove', creator: '@zouk_flow_lab', comment: '', url: 'https://www.instagram.com/reels/' },
+      { kind: 'mosaic', title: '木曜Zouk Heavenの空気感', creator: '@mosaiczouk', comment: '力まないリードの心地よさを体感。', url: 'https://www.instagram.com/reels/' },
+      { kind: 'respect', title: 'Gentle Weight Transfer', creator: '@brazilianzouk_jp', comment: '', url: 'https://www.instagram.com/reels/' },
+      { kind: 'mosaic', title: '音遊びの小さなヒント', creator: '@mosaiczouk', comment: 'ブレイクを2人で待つ楽しさ。', url: 'https://www.instagram.com/reels/' }
+    ];
+
+    const DAILY_TIPS = [
+      { category: 'アブラッソ', text: '最初の一歩を踏み出す前に、相手と1回だけ同じタイミングで息を吐いてみる。それだけでホールドの温度がふっと変わります。' },
+      { category: 'メンパ', text: '「上手に踊ろう」を一度手放して、今日は音楽のベース音だけを足裏で味わってみる。シンプルが一番心地いい日もあります。' },
+      { category: '音遊び', text: 'ベーシックだけの日こそ、重心移動のスピードを少し変えて遊んでみよう。小さな変化に気づき合うのがペアダンスの醍醐味です。' },
+      { category: 'フロアの魔法', text: '距離感は「近づく」のではなく「お互いが楽に立っていられる場所」を探すこと。数センチの余白が、安心感を生みます。' }
+    ];
+
+    /**
+     * =========================================================================
+     * 1. WEB AUDIO API: 5 LIGHTWEIGHT SOUND KITS + AUTHENTIC ZOUK GROOVE
+     * =========================================================================
+     */
+    const SoundEngine = (() => {
+      let ctx = null;
+      let noiseBuffer = null;
+      let isMuted = false;
+      let kitIdx = 0;
+      const KITS = ['Classic', 'Glass', 'Wood', 'Harp', 'Retro'];
+      const PENTATONIC = [523.25, 587.33, 659.25, 783.99, 880.00, 1046.50, 1174.66, 1318.51];
+
+      function init() {
+        try {
+          if (!ctx) {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (AudioCtx) ctx = new AudioCtx();
+          }
+          if (ctx && ctx.state === 'suspended') ctx.resume();
+          if (ctx && !noiseBuffer) {
+            const len = Math.floor(ctx.sampleRate * 0.16);
+            noiseBuffer = ctx.createBuffer(1, len, ctx.sampleRate);
+            const data = noiseBuffer.getChannelData(0);
+            for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
+          }
+        } catch (e) {}
+      }
+
+      // Sustained Deep Boom (~0.56s–0.65s across the dotted-quarter feel)
+      function playBoom(kit = KITS[kitIdx]) {
+        if (isMuted) return;
+        try {
+          init(); if (!ctx) return;
+          const now = ctx.currentTime;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+
+          if (kit === 'Classic') {
+            // Warm sustained Surdo / Sub-kick
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(132, now);
+            osc.frequency.exponentialRampToValueAtTime(52, now + 0.16);
+            osc.frequency.exponentialRampToValueAtTime(45, now + 0.58);
+            gain.gain.setValueAtTime(0.001, now);
+            gain.gain.linearRampToValueAtTime(0.42, now + 0.012);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.62);
+            osc.connect(gain).connect(ctx.destination);
+            osc.start(now); osc.stop(now + 0.65);
+          } else if (kit === 'Glass') {
+            // Resonant stained-glass bass bell
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(196, now);
+            osc.frequency.exponentialRampToValueAtTime(130.81, now + 0.58);
+            const over = ctx.createOscillator();
+            const overG = ctx.createGain();
+            over.type = 'triangle';
+            over.frequency.setValueAtTime(392, now);
+            overG.gain.setValueAtTime(0.08, now);
+            overG.gain.exponentialRampToValueAtTime(0.001, now + 0.32);
+            gain.gain.setValueAtTime(0.001, now);
+            gain.gain.linearRampToValueAtTime(0.30, now + 0.01);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.62);
+            osc.connect(gain).connect(ctx.destination);
+            over.connect(overG).connect(ctx.destination);
+            osc.start(now); over.start(now);
+            osc.stop(now + 0.65); over.stop(now + 0.35);
+          } else if (kit === 'Wood') {
+            // Warm marimba / cajon bass
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(148, now);
+            osc.frequency.exponentialRampToValueAtTime(68, now + 0.14);
+            gain.gain.setValueAtTime(0.001, now);
+            gain.gain.linearRampToValueAtTime(0.40, now + 0.008);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.54);
+            osc.connect(gain).connect(ctx.destination);
+            osc.start(now); osc.stop(now + 0.57);
+          } else if (kit === 'Harp') {
+            // Dreamy plucked low harp string
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(164.81, now);
+            const sub = ctx.createOscillator();
+            const subG = ctx.createGain();
+            sub.type = 'sine';
+            sub.frequency.setValueAtTime(329.63, now);
+            subG.gain.setValueAtTime(0.11, now);
+            subG.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
+            gain.gain.setValueAtTime(0.001, now);
+            gain.gain.linearRampToValueAtTime(0.30, now + 0.015);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.65);
+            osc.connect(gain).connect(ctx.destination);
+            sub.connect(subG).connect(ctx.destination);
+            osc.start(now); sub.start(now);
+            osc.stop(now + 0.68); sub.stop(now + 0.48);
+          } else {
+            // Retro 8-bit chiptune triangle bass pitch drop
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(220, now);
+            osc.frequency.exponentialRampToValueAtTime(55, now + 0.22);
+            gain.gain.setValueAtTime(0.36, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.48);
+            osc.connect(gain).connect(ctx.destination);
+            osc.start(now); osc.stop(now + 0.5);
+          }
+        } catch (e) {}
+      }
+
+      // Ultra-crisp tight Chick (~0.035s–0.055s)
+      function playChick(accent = true, kit = KITS[kitIdx]) {
+        if (isMuted) return;
+        try {
+          init(); if (!ctx) return;
+          const now = ctx.currentTime;
+
+          if (kit === 'Classic') {
+            const src = ctx.createBufferSource();
+            src.buffer = noiseBuffer;
+            const hp = ctx.createBiquadFilter();
+            hp.type = 'highpass';
+            hp.frequency.setValueAtTime(accent ? 7000 : 5800, now);
+            const gain = ctx.createGain();
+            const dur = accent ? 0.042 : 0.034;
+            gain.gain.setValueAtTime(accent ? 0.24 : 0.17, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+            src.connect(hp).connect(gain).connect(ctx.destination);
+            src.start(now); src.stop(now + dur + 0.01);
+          } else if (kit === 'Glass') {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(accent ? 2637 : 2093, now);
+            gain.gain.setValueAtTime(accent ? 0.15 : 0.11, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.068);
+            osc.connect(gain).connect(ctx.destination);
+            osc.start(now); osc.stop(now + 0.075);
+          } else if (kit === 'Wood') {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(accent ? 1680 : 1360, now);
+            osc.frequency.exponentialRampToValueAtTime(accent ? 1120 : 900, now + 0.025);
+            gain.gain.setValueAtTime(accent ? 0.25 : 0.18, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.042);
+            osc.connect(gain).connect(ctx.destination);
+            osc.start(now); osc.stop(now + 0.048);
+          } else if (kit === 'Harp') {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(accent ? 1567.98 : 1318.51, now);
+            gain.gain.setValueAtTime(0.001, now);
+            gain.gain.linearRampToValueAtTime(accent ? 0.16 : 0.12, now + 0.005);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+            osc.connect(gain).connect(ctx.destination);
+            osc.start(now); osc.stop(now + 0.13);
+          } else {
+            // Retro 8-bit snappy square/noise blip
+            const src = ctx.createBufferSource();
+            src.buffer = noiseBuffer;
+            const bp = ctx.createBiquadFilter();
+            bp.type = 'bandpass';
+            bp.frequency.setValueAtTime(accent ? 4200 : 3200, now);
+            bp.Q.setValueAtTime(3.2, now);
+            const gain = ctx.createGain();
+            gain.gain.setValueAtTime(accent ? 0.22 : 0.16, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.04);
+            src.connect(bp).connect(gain).connect(ctx.destination);
+            src.start(now); src.stop(now + 0.045);
+          }
+        } catch (e) {}
+      }
+
+      // Percussion / Melodic Mid ("Pon")
+      function playPon(high = false, kit = KITS[kitIdx]) {
+        if (isMuted) return;
+        try {
+          init(); if (!ctx) return;
+          const now = ctx.currentTime;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+
+          if (kit === 'Classic') {
+            const f = high ? 315 : 215;
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(f * 1.26, now);
+            osc.frequency.exponentialRampToValueAtTime(f, now + 0.032);
+            gain.gain.setValueAtTime(0.24, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+          } else if (kit === 'Glass') {
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(high ? 1046.5 : 783.99, now);
+            gain.gain.setValueAtTime(0.14, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.34);
+          } else if (kit === 'Wood') {
+            const f = high ? 780 : 540;
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(f, now);
+            osc.frequency.exponentialRampToValueAtTime(f * 0.86, now + 0.04);
+            gain.gain.setValueAtTime(0.24, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.10);
+          } else if (kit === 'Harp') {
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(high ? 880 : 659.25, now);
+            gain.gain.setValueAtTime(0.15, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.38);
+          } else {
+            // Retro square pulse
+            osc.type = 'square';
+            osc.frequency.setValueAtTime(high ? 659.25 : 440, now);
+            gain.gain.setValueAtTime(0.10, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
+          }
+          osc.connect(gain).connect(ctx.destination);
+          osc.start(now); osc.stop(now + 0.40);
+        } catch (e) {}
+      }
+
+      function playZoukHit(type) {
+        if (type === 'boom') playBoom();
+        else if (type === 'chick') playChick(true);
+        else if (type === 'chick2') playChick(false);
+        else if (type === 'ponLow') playPon(false);
+        else if (type === 'ponHigh') playPon(true);
+      }
+
+      // Stained-Glass / Kalimba Pentatonic Chime
+      function playChime(noteIndex = 0, duration = 0.44, volume = 0.13, forceRetro = false) {
+        if (isMuted) return;
+        try {
+          init(); if (!ctx) return;
+          const now = ctx.currentTime;
+          const freq = PENTATONIC[noteIndex % PENTATONIC.length];
+          const useRetro = forceRetro || KITS[kitIdx] === 'Retro';
+
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = useRetro ? 'square' : (KITS[kitIdx] === 'Harp' ? 'triangle' : 'sine');
+          osc.frequency.setValueAtTime(freq, now);
+
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.linearRampToValueAtTime(useRetro ? volume * 0.55 : volume, now + 0.01);
+          gain.gain.exponentialRampToValueAtTime(0.0008, now + duration);
+
+          osc.connect(gain).connect(ctx.destination);
+          osc.start(now); osc.stop(now + duration + 0.05);
+
+          if (!useRetro) {
+            const over = ctx.createOscillator();
+            const overG = ctx.createGain();
+            over.type = 'triangle';
+            over.frequency.setValueAtTime(freq * 2, now);
+            overG.gain.setValueAtTime(0.001, now);
+            overG.gain.linearRampToValueAtTime(volume * 0.22, now + 0.008);
+            overG.gain.exponentialRampToValueAtTime(0.0005, now + duration * 0.42);
+            over.connect(overG).connect(ctx.destination);
+            over.start(now); over.stop(now + duration * 0.5);
+          }
+        } catch (e) {}
+      }
+
+      // Crisp Glass Clink for Month Navigation
+      function playGlassClink(higher = true) {
+        playChime(higher ? 5 : 2, 0.24, 0.10);
+      }
+
+      // Treasure-Chest Warm Rising Reveal Chime (Event Sheet Open)
+      function playTreasureReveal() {
+        [0, 2, 4, 6].forEach((n, i) => {
+          setTimeout(() => playChime(n, 0.46, 0.11), i * 55);
+        });
+      }
+
+      // Joyful Achievement / Discovery Fanfare
+      function playDiscoveryFanfare() {
+        [0, 2, 3, 5, 7].forEach((n, i) => {
+          setTimeout(() => playChime(n, 0.62, 0.13), i * 75);
+        });
+      }
+
+      // Playful Star-Mode Celebratory Melody (5x MZ Emblem Tap)
+      function playStarModeMelody() {
+        const seq = [0, 2, 4, 5, 4, 5, 7];
+        seq.forEach((n, i) => {
+          setTimeout(() => playChime(n, 0.35, 0.13, true), i * 95);
+        });
+      }
+
+      function cycleKit() {
+        kitIdx = (kitIdx + 1) % KITS.length;
+        playChime(kitIdx + 2, 0.28, 0.11);
+        return KITS[kitIdx];
+      }
+
+      function toggleMute() {
+        isMuted = !isMuted;
+        return isMuted;
+      }
+
+      return {
+        playZoukHit,
+        playChime,
+        playGlassClink,
+        playTreasureReveal,
+        playDiscoveryFanfare,
+        playStarModeMelody,
+        cycleKit,
+        toggleMute,
+        getKit: () => KITS[kitIdx]
+      };
+    })();
+
+    /**
+     * =========================================================================
+     * 2. PERMANENT AUTOMATIC SEASONAL ENGINE (YEAR-ROUND REUSABLE)
+     * =========================================================================
+     */
+    const SeasonalEngine = (() => {
+      function detectSeason(date) {
+        const m = date.getMonth() + 1;
+        const d = date.getDate();
+        if (m === 12 && d <= 25) return 'christmas';
+        if (m === 12 && d >= 26) return 'yearend';
+        if (m === 1 && d <= 15) return 'newyear';
+        if ((m === 3 && d >= 15) || (m === 4 && d <= 15)) return 'spring';
+        if (m === 7 || m === 8) return 'summer';
+        return 'standard';
+      }
+
+      function render(seasonKey) {
+        const layer = document.getElementById('seasonal-layer');
+        const accent = document.getElementById('seasonal-header-accent');
+        layer.innerHTML = '';
+        accent.innerHTML = '';
+
+        if (seasonKey === 'standard') return;
+
+        // Subtle Header Micro-Accent
+        if (seasonKey === 'christmas') {
+          accent.innerHTML = `
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" title="Christmas Season">
+              <path d="M12 2L14 8L20 10L14 12L12 18L10 12L4 10L10 8L12 2Z" fill="#E6B34B" stroke="#151926" stroke-width="1.3"/>
+              <circle cx="17.5" cy="17.5" r="2.6" fill="#D94E3B" stroke="#151926" stroke-width="1"/>
+              <circle cx="13.5" cy="19" r="2.2" fill="#7FB885" stroke="#151926" stroke-width="1"/>
+            </svg>`;
+        } else if (seasonKey === 'yearend') {
+          accent.innerHTML = `<span class="text-[11px]" title="Year-End Shimmer">✨</span>`;
+        } else if (seasonKey === 'newyear') {
+          accent.innerHTML = `
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" title="New Year">
+              <polygon points="12,2 22,12 12,22 2,12" fill="#D94E3B" stroke="#E6B34B" stroke-width="2"/>
+              <circle cx="12" cy="12" r="3.2" fill="#E6B34B"/>
+            </svg>`;
+        } else if (seasonKey === 'spring') {
+          accent.innerHTML = `<span class="text-[11px]">🌸</span>`;
+        } else if (seasonKey === 'summer') {
+          accent.innerHTML = `<span class="text-[11px]">🌊</span>`;
+        }
+
+        // Max 14 lightweight CSS-animated SVG particles
+        const count = 14;
+        for (let i = 0; i < count; i++) {
+          const el = document.createElement('div');
+          el.className = 'season-particle';
+          const left = ((i * 7.4 + 3) % 95).toFixed(1);
+          const delay = ((i * 0.9) % 8).toFixed(1);
+          const sway = ((i % 2 === 0 ? 1 : -1) * (14 + (i % 4) * 8)) + 'px';
+
+          el.style.left = `${left}%`;
+          el.style.setProperty('--sway', sway);
+
+          if (seasonKey === 'christmas') {
+            // Subtle stained-glass snowflakes & warm starlight glints
+            const size = 10 + (i % 3) * 4;
+            const dur = 11 + (i % 5) * 2.5;
+            el.style.top = '-5vh';
+            el.style.setProperty('--op', '0.42');
+            el.style.setProperty('--rot', '180deg');
+            el.style.animation = `driftDown ${dur}s linear ${delay}s infinite`;
+            const isStar = i % 3 === 0;
+            el.innerHTML = isStar
+              ? `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="#E6B34B"><path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z"/></svg>`
+              : `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="${i % 2 === 0 ? '#FAF6EC' : '#4DB8B0'}" stroke-width="1.8"><line x1="12" y1="2" x2="12" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/><line x1="5" y1="5" x2="19" y2="19"/><line x1="19" y1="5" x2="5" y2="19"/></svg>`;
+          } else if (seasonKey === 'yearend') {
+            // Serene golden dust shimmer
+            const size = 6 + (i % 4) * 3;
+            const dur = 5.5 + (i % 4) * 1.4;
+            el.style.top = `${10 + (i * 11) % 80}%`;
+            el.style.setProperty('--op', '0.62');
+            el.style.animation = `driftFloat ${dur}s ease-in-out ${delay}s infinite`;
+            el.innerHTML = `<svg width="${size}" height="${size}" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7" fill="#E6B34B" opacity="0.8"/></svg>`;
+          } else if (seasonKey === 'newyear') {
+            // Japanese-modern gold & crimson geometric diamonds
+            const size = 9 + (i % 3) * 3;
+            const dur = 6 + (i % 4) * 1.6;
+            el.style.top = `${8 + (i * 12) % 82}%`;
+            el.style.setProperty('--op', '0.45');
+            el.style.animation = `driftFloat ${dur}s ease-in-out ${delay}s infinite`;
+            const color = i % 2 === 0 ? '#E6B34B' : '#D94E3B';
+            el.innerHTML = `<svg width="${size}" height="${size}" viewBox="0 0 24 24"><polygon points="12,2 22,12 12,22 2,12" fill="${color}" stroke="#FAF6EC" stroke-width="1.2"/></svg>`;
+          } else if (seasonKey === 'spring') {
+            const size = 10 + (i % 3) * 3;
+            const dur = 10 + (i % 5) * 2;
+            el.style.top = '-5vh';
+            el.style.setProperty('--op', '0.5');
+            el.style.setProperty('--rot', '240deg');
+            el.style.animation = `driftDown ${dur}s linear ${delay}s infinite`;
+            el.innerHTML = `<svg width="${size}" height="${size}" viewBox="0 0 24 24"><path d="M12 3C16 7 18 13 12 21C6 13 8 7 12 3Z" fill="#F2B8C6"/></svg>`;
+          } else if (seasonKey === 'summer') {
+            const size = 8 + (i % 4) * 3;
+            const dur = 6 + (i % 4) * 1.4;
+            el.style.top = `${10 + (i * 13) % 80}%`;
+            el.style.setProperty('--op', '0.48');
+            el.style.animation = `driftFloat ${dur}s ease-in-out ${delay}s infinite`;
+            el.innerHTML = `<svg width="${size}" height="${size}" viewBox="0 0 20 20"><circle cx="10" cy="10" r="6" fill="#4DB8B0" opacity="0.75"/></svg>`;
+          }
+          layer.appendChild(el);
+        }
+      }
+
+      return { detectSeason, render };
+    })();
+
+    /**
+     * =========================================================================
+     * 3. HYBRID GOOGLE SHEETS CSV SYNC (STALE-WHILE-REVALIDATE + ROBUST PARSER)
+     * =========================================================================
+     */
+    const EventDataStore = (() => {
+      let currentEvents = [...DEFAULT_EVENTS];
+      let sourceMode = 'builtin'; // 'builtin' | 'sheets' | 'sheets-cached'
+
+      // Robust CSV parser supporting quoted fields & embedded commas
+      function parseCSV(text) {
+        const rows = [];
+        let row = [];
+        let field = '';
+        let inQuotes = false;
+
+        for (let i = 0; i < text.length; i++) {
+          const c = text[i];
+          const next = text[i + 1];
+          if (inQuotes) {
+            if (c === '"' && next === '"') {
+              field += '"';
+              i++;
+            } else if (c === '"') {
+              inQuotes = false;
+            } else {
+              field += c;
+            }
+          } else {
+            if (c === '"') {
+              inQuotes = true;
+            } else if (c === ',') {
+              row.push(field.trim());
+              field = '';
+            } else if (c === '\r' && next === '\n') {
+              row.push(field.trim());
+              rows.push(row);
+              row = [];
+              field = '';
+              i++;
+            } else if (c === '\n') {
+              row.push(field.trim());
+              rows.push(row);
+              row = [];
+              field = '';
+            } else {
+              field += c;
+            }
+          }
+        }
+        if (field.length > 0 || row.length > 0) {
+          row.push(field.trim());
+          rows.push(row);
+        }
+        if (rows.length < 2) return [];
+
+        const headers = rows[0].map(h => h.toLowerCase().trim());
+        const parsed = [];
+        for (let r = 1; r < rows.length; r++) {
+          const cols = rows[r];
+          if (!cols || cols.every(v => !v)) continue;
+          const obj = {};
+          headers.forEach((h, idx) => { obj[h] = cols[idx] || ''; });
+          if (!obj.date) continue;
+
+          // Normalize YYYY/M/D or YYYY-M-D to YYYY-MM-DD
+          const parts = obj.date.replace(/\//g, '-').split('-');
+          if (parts.length !== 3) continue;
+          const normDate = `${parts[0]}-${parts[1].padStart(2, '0')}-${parts[2].padStart(2, '0')}`;
+
+          if (obj.status === 'hidden' || obj.status === '非表示') continue;
+
+          parsed.push({
+            date: normDate,
+            slot: obj.slot || '夜',
+            title: obj.title || 'Mosaic Zouk Event',
+            status: obj.status === 'tentative' || obj.status === '調整中' ? 'tentative' : 'confirmed',
+            venue: VENUE_GUIDES[obj.venue] ? obj.venue : 'studio_socks',
+            place: obj.place || 'Tokyo',
+            note: obj.note || '',
+            fb: obj.fb || 'https://www.facebook.com/events/',
+            special: obj.special === 'true' || obj.special === 'TRUE' || obj.special === '1'
+          });
+        }
+        return parsed;
+      }
+
+      async function load(forceNetwork = false, onUpdate = () => {}) {
+        const url = (DATA_CONFIG.eventsCsvUrl || '').trim();
+        if (!url) {
+          currentEvents = [...DEFAULT_EVENTS];
+          sourceMode = 'builtin';
+          onUpdate();
+          return;
+        }
+
+        // 1. Serve cached immediately if available (Stale-While-Revalidate)
+        let cacheFresh = false;
+        try {
+          const raw = localStorage.getItem(DATA_CONFIG.cacheKey);
+          if (raw) {
+            const cached = JSON.parse(raw);
+            if (Array.isArray(cached.events) && cached.events.length > 0) {
+              currentEvents = cached.events;
+              sourceMode = 'sheets-cached';
+              onUpdate();
+              if (!forceNetwork && (Date.now() - cached.savedAt) < DATA_CONFIG.cacheTtlMs) {
+                cacheFresh = true;
+              }
+            }
+          }
+        } catch (e) {}
+
+        if (cacheFresh) return;
+
+        // 2. Fetch fresh CSV in background
+        try {
+          const res = await fetch(url, { cache: 'no-store' });
+          if (!res.ok) throw new Error('CSV fetch failed');
+          const csvText = await res.text();
+          const parsed = parseCSV(csvText);
+          if (parsed.length > 0) {
+            currentEvents = parsed;
+            sourceMode = 'sheets';
+            try {
+              localStorage.setItem(DATA_CONFIG.cacheKey, JSON.stringify({
+                savedAt: Date.now(),
+                events: parsed
+              }));
+            } catch (e) {}
+            onUpdate();
+          }
+        } catch (e) {
+          // Graceful fallback to cache or built-in events
+          onUpdate();
+        }
+      }
+
+      function getEventsByDateMap() {
+        const map = {};
+        currentEvents.forEach(ev => {
+          if (!map[ev.date]) map[ev.date] = [];
+          map[ev.date].push(ev);
+        });
+        return map;
+      }
+
+      return {
+        load,
+        getAll: () => currentEvents,
+        getEventsByDateMap,
+        getSourceMode: () => sourceMode
+      };
+    })();
+
+    /**
+     * =========================================================================
+     * 4. DATE HELPERS, APP STATE & CONFETTI HELPER
+     * =========================================================================
+     */
+    const SYSTEM_TODAY = new Date();
+    SYSTEM_TODAY.setHours(0, 0, 0, 0);
+
+    const WDAYS_JP = ['日', '月', '火', '水', '木', '金', '土'];
+    const WDAYS_EN = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+
+    function formatKey(date) {
+      const y = date.getFullYear();
+      const m = String(date.getMonth() + 1).padStart(2, '0');
+      const d = String(date.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function addDays(base, days) {
+      const d = new Date(base);
+      d.setDate(d.getDate() + days);
+      return d;
+    }
+
+    function diffDays(fromDate, toDate) {
+      return Math.round((toDate.getTime() - fromDate.getTime()) / (1000 * 60 * 60 * 24));
+    }
+
+    // App State
+    let currentView = '4w'; // '4w' | 'month'
+    let displayMonth = new Date(SYSTEM_TODAY.getFullYear(), SYSTEM_TODAY.getMonth(), 1);
+    let simTiming = 'auto'; // 'auto' | 'eve-studio' | 'eve-club' | 'dayof'
+    let simSeason = 'auto'; // 'auto' | 'christmas' | 'yearend' | 'newyear' | 'standard'
+    let pieceDayOffset = 0;
+    let kalimbaMode = false;
+    let pocketExpanded = false;
+    const pocketChecked = { cash: false, feet: false, fresh: false, breeze: false };
+
+    // Atmosphere State
+    const ATMOSPHERES = ['morning', 'day', 'evening', 'night'];
+    function detectAtmosphere() {
+      const h = new Date().getHours();
+      if (h >= 5 && h < 11) return 'morning';
+      if (h >= 11 && h < 16) return 'day';
+      if (h >= 16 && h < 19) return 'evening';
+      return 'night';
+    }
+    let atmosphereIdx = ATMOSPHERES.indexOf(detectAtmosphere());
+
+    // Easter Egg Trackers
+    const distinctTilesTapped = new Set();
+    let fiveTilesUnlocked = false;
+    let recentTileIds = [];
+    let emblemTaps = 0;
+    let emblemResetTimer = null;
+
+    function showToast(msg) {
+      const el = document.getElementById('easter-toast');
+      document.getElementById('easter-toast-text').textContent = msg;
+      el.classList.add('show');
+      setTimeout(() => el.classList.remove('show'), 2500);
+    }
+
+    function triggerBannerShimmer() {
+      const wrap = document.getElementById('mosaic-banner-wrap');
+      const sparkle = document.getElementById('discovery-sparkle');
+      wrap.classList.add('shimmer-celebrate');
+      sparkle.style.opacity = '1';
+      setTimeout(() => {
+        sparkle.style.opacity = '0';
+        wrap.classList.remove('shimmer-celebrate');
+      }, 1350);
+    }
+
+    // Stained-Glass Confetti Burst (Lightweight DOM particles cleaned up after 1.6s)
+    function launchStainedGlassConfetti(originYPercent = 30) {
+      const layer = document.getElementById('confetti-layer');
+      const colors = ['#E6B34B', '#4DB8B0', '#D94E3B', '#A36FA8', '#7FB885', '#FAF6EC'];
+      const frag = document.createDocumentFragment();
+      const created = [];
+
+      for (let i = 0; i < 24; i++) {
+        const piece = document.createElement('div');
+        piece.className = 'confetti-piece';
+        const size = 7 + (i % 4) * 2.5;
+        piece.style.left = `${20 + Math.random() * 60}%`;
+        piece.style.top = `${originYPercent}%`;
+        piece.style.width = `${size}px`;
+        piece.style.height = `${size * 0.85}px`;
+        piece.style.background = colors[i % colors.length];
+        piece.style.border = '1.2px solid #151926';
+        piece.style.borderRadius = i % 2 === 0 ? '2px' : '50%';
+        piece.style.setProperty('--cx', `${(Math.random() - 0.5) * 220}px`);
+        piece.style.setProperty('--cy', `${130 + Math.random() * 200}px`);
+        piece.style.setProperty('--cr', `${(Math.random() - 0.5) * 640}deg`);
+        piece.style.setProperty('--cd', `${1.05 + Math.random() * 0.55}s`);
+        frag.appendChild(piece);
+        created.push(piece);
+      }
+      layer.appendChild(frag);
+      setTimeout(() => created.forEach(p => p.remove()), 1700);
+    }
+
+    /**
+     * =========================================================================
+     * 5. BRAZILIAN ZOUK GROOVE SEQUENCER (AUTHENTIC 3-3-2 DOTTED-QUARTER FEEL)
+     * =========================================================================
+     */
+    const GROOVE_PATTERNS = [
+      {
+        name: 'Boom-Chick-Chick',
+        // 8-step 3-3-2 pattern: Boom sustains across 0-1-2 (dotted quarter), crisp Chick on 3, crisp Chick2 on 6
+        steps: ['boom', null, null, 'chick', null, null, 'chick2', null]
+      },
+      {
+        name: 'Chick-Chick-Boom',
+        // Lambada 4-beat feel: Beat 1 Chick, Beat 2 Chick2, Beats 3-4 sustained Boom
+        steps: ['chick', null, 'chick2', null, 'boom', null, null, null]
+      },
+      {
+        name: 'Pon-Pon-Chick',
+        // Warm percussive syncopation
+        steps: ['ponLow', null, 'ponHigh', 'chick', null, 'boom', 'chick2', null]
+      }
+    ];
+
+    let patternIdx = 0;
+    let bpm = 74; // 74 or 62 BPM
+    let grooveTimer = null;
+    let grooveStep = 0;
+    const allMosaicTiles = Array.from(document.querySelectorAll('.mosaic-tile'));
+
+    function flashMosaicTile(el, ms = 220) {
+      if (!el) return;
+      el.classList.add('lit');
+      setTimeout(() => el.classList.remove('lit'), ms);
+    }
+
+    function stopGroove() {
+      if (grooveTimer) {
+        clearInterval(grooveTimer);
+        grooveTimer = null;
+      }
+      document.getElementById('groove-play-symbol').textContent = '▶';
+    }
+
+    function startGroove() {
+      stopGroove();
+      grooveStep = 0;
+      document.getElementById('groove-play-symbol').textContent = '■';
+
+      // At 74 BPM quarter-note feel: 8 steps = 1 dance cycle (~1.62s), 1 step = ~202.7ms
+      // Boom sustains ~0.58s across steps 0,1,2 -> unmistakable dotted-quarter Zouk pulse!
+      const stepMs = (60000 / bpm) / 4;
+      const tick = () => {
+        const hit = GROOVE_PATTERNS[patternIdx].steps[grooveStep];
+        if (hit) {
+          SoundEngine.playZoukHit(hit);
+          const matching = allMosaicTiles.filter(t => t.dataset.zouk === hit);
+          const tile = matching[grooveStep % matching.length] || allMosaicTiles[grooveStep % allMosaicTiles.length];
+          flashMosaicTile(tile, hit === 'boom' ? 320 : 140);
+        }
+        grooveStep = (grooveStep + 1) % 8;
+      };
+      tick();
+      grooveTimer = setInterval(tick, stepMs);
+    }
+
+    /**
+     * =========================================================================
+     * 6. CONTEXT RESOLVER (AUTO REAL-DATE OR OWNER SIMULATION)
+     * =========================================================================
+     */
+    function getUpcomingContext() {
+      const allEvents = EventDataStore.getAll()
+        .map(ev => ({ ...ev, dateObj: new Date(ev.date + 'T00:00:00') }))
+        .sort((a, b) => a.dateObj - b.dateObj);
+
+      const todayKey = formatKey(SYSTEM_TODAY);
+      const tomorrowKey = formatKey(addDays(SYSTEM_TODAY, 1));
+
+      // Owner preview overrides
+      if (simTiming === 'dayof') {
+        const sample = allEvents[0] || DEFAULT_EVENTS[0];
+        return {
+          mode: 'dayof',
+          daysUntil: 0,
+          event: {
+            ...sample,
+            date: todayKey,
+            dateObj: SYSTEM_TODAY,
+            title: sample.title || 'Zouk Heaven by Mosaic Zouk',
+            note: '本日はイベント当日！仕事帰りにもふらっと1曲からどうぞ。'
+          }
+        };
+      }
+      if (simTiming === 'eve-studio') {
+        return {
+          mode: 'eve',
+          daysUntil: 1,
+          event: { ...DEFAULT_EVENTS[0], date: tomorrowKey, dateObj: addDays(SYSTEM_TODAY, 1), venue: 'studio_socks' }
+        };
+      }
+      if (simTiming === 'eve-club') {
+        return {
+          mode: 'eve',
+          daysUntil: 1,
+          event: { ...DEFAULT_EVENTS[3], date: tomorrowKey, dateObj: addDays(SYSTEM_TODAY, 1), venue: 'club_shoes' }
+        };
+      }
+
+      // Real-date automatic detection
+      const todayEv = allEvents.find(ev => ev.date === todayKey);
+      if (todayEv) return { mode: 'dayof', daysUntil: 0, event: todayEv };
+
+      const eveEv = allEvents.find(ev => ev.date === tomorrowKey);
+      if (eveEv) return { mode: 'eve', daysUntil: 1, event: eveEv };
+
+      const nextEv = allEvents.find(ev => ev.dateObj > SYSTEM_TODAY);
+      if (nextEv) {
+        return { mode: 'normal', daysUntil: diffDays(SYSTEM_TODAY, nextEv.dateObj), event: nextEv };
+      }
+
+      return { mode: 'none', daysUntil: null, event: null };
+    }
+
+    /**
+     * =========================================================================
+     * 7. RENDER: SPOTLIGHT BANNER, CALENDAR, TODAY'S PIECE, POCKET TILES
+     * =========================================================================
+     */
+    function renderSpotlightBanner() {
+      const container = document.getElementById('spotlight-banner');
+      const ctx = getUpcomingContext();
+
+      if (ctx.mode === 'dayof' && ctx.event) {
+        document.body.classList.add('event-day-active');
+        const guide = VENUE_GUIDES[ctx.event.venue] || VENUE_GUIDES.tbd;
+        container.innerHTML = `
+          <div class="spotlight-sweep relative overflow-hidden rounded-3xl p-4 border-2 border-[#E6B34B] bg-gradient-to-br from-[#E6B34B]/30 via-[#D94E3B]/20 to-[#4DB8B0]/25 backdrop-blur-md shadow-xl">
+            <div class="relative z-10">
+              <div class="flex items-center justify-between gap-2 mb-1.5">
+                <span class="font-en text-[10.5px] font-extrabold tracking-widest px-2.5 py-0.5 rounded-full bg-[#E6B34B] text-[#151926]">
+                  ✨ TODAY'S MOSAIC
+                </span>
+                <span class="text-[11px] font-bold">${ctx.event.slot} ・ ${ctx.event.place}</span>
+              </div>
+              <p class="text-[15px] font-extrabold leading-snug mb-1">${ctx.event.title}</p>
+              <p class="text-[11px] opacity-90 leading-relaxed mb-3">${guide.reassurance}</p>
+              <div class="flex gap-2">
+                <button id="spotlight-open-detail" class="tactile flex-1 py-2.5 rounded-xl bg-[#E6B34B] text-[#151926] text-xs font-bold shadow-md">
+                  詳細・Facebookを見る
+                </button>
+                <button id="spotlight-to-pocket" class="tactile px-3.5 py-2.5 rounded-xl bg-[#151926]/55 text-[#FAF6EC] border border-[#E6B34B]/55 text-xs font-bold">
+                  小箱 ↓
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+        document.getElementById('spotlight-open-detail').addEventListener('click', () => {
+          openEventSheet(ctx.event.date, [ctx.event]);
+        });
+        document.getElementById('spotlight-to-pocket').addEventListener('click', () => {
+          SoundEngine.playChime(4, 0.3, 0.11);
+          pocketExpanded = true;
+          renderPocketSection();
+          document.getElementById('pocket-section').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+      } else if (ctx.mode === 'eve' && ctx.event) {
+        document.body.classList.remove('event-day-active');
+        const guide = VENUE_GUIDES[ctx.event.venue] || VENUE_GUIDES.tbd;
+        container.innerHTML = `
+          <div class="rounded-3xl p-3.5 border-2 border-[#D94E3B]/75 bg-gradient-to-br from-[#D94E3B]/22 via-[#E6B34B]/18 to-transparent backdrop-blur-md shadow-lg">
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <span class="font-en text-[10px] font-extrabold tracking-widest px-2.5 py-0.5 rounded-full bg-[#D94E3B] text-[#FAF6EC]">
+                🏮 TOMORROW NIGHT
+              </span>
+              <span class="text-[11px] font-bold opacity-85">${ctx.event.slot} ・ ${ctx.event.place}</span>
+            </div>
+            <p class="text-sm font-bold mb-1">${ctx.event.title}</p>
+            <p class="text-[11px] leading-relaxed opacity-90 mb-2.5">${guide.reassurance}</p>
+            <button id="spotlight-to-pocket" class="tactile w-full py-2 rounded-xl bg-[#FAF6EC]/15 border border-[#E6B34B]/45 text-xs font-bold">
+              準備の小箱をチェック ↓
+            </button>
+          </div>
+        `;
+        document.getElementById('spotlight-to-pocket').addEventListener('click', () => {
+          SoundEngine.playChime(3, 0.3, 0.11);
+          pocketExpanded = true;
+          renderPocketSection();
+          document.getElementById('pocket-section').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+      } else {
+        document.body.classList.remove('event-day-active');
+        if (ctx.event) {
+          const d = ctx.event.dateObj;
+          const dateStr = `${d.getMonth() + 1}/${d.getDate()}(${WDAYS_JP[d.getDay()]})`;
+          container.innerHTML = `
+            <button id="countdown-pill-btn" class="tactile w-full glass-card rounded-2xl px-3.5 py-2 flex items-center justify-between gap-2 text-left">
+              <span class="text-[11px] font-bold truncate">
+                <span class="text-[#E6B34B]">✨</span> 次のモザイクまであと<span class="font-en font-extrabold text-[#E6B34B] mx-0.5">${ctx.daysUntil}</span>日 — ${dateStr} ${ctx.event.title}
+              </span>
+              <svg class="shrink-0 opacity-60" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+          `;
+          document.getElementById('countdown-pill-btn').addEventListener('click', () => {
+            openEventSheet(ctx.event.date, [ctx.event]);
+          });
+        } else {
+          container.innerHTML = '';
+        }
+      }
+    }
+
+    function buildCalendarCells(isPoster = false) {
+      const evMap = EventDataStore.getEventsByDateMap();
+      const todayKey = formatKey(SYSTEM_TODAY);
+      const ctx = getUpcomingContext();
+
+      // Inject simulated day-of event onto today's tile if owner is testing Event Day
+      if (simTiming === 'dayof' && ctx.event && (!evMap[todayKey] || evMap[todayKey].length === 0)) {
+        evMap[todayKey] = [ctx.event];
+      }
+
+      const cells = [];
+      if (currentView === '4w') {
+        const startOfWeek = addDays(SYSTEM_TODAY, -SYSTEM_TODAY.getDay());
+        for (let i = 0; i < 28; i++) {
+          cells.push({ date: addDays(startOfWeek, i), inMonth: true });
+        }
+      } else {
+        const y = displayMonth.getFullYear();
+        const m = displayMonth.getMonth();
+        const first = new Date(y, m, 1);
+        const startOffset = first.getDay();
+        const daysInMonth = new Date(y, m + 1, 0).getDate();
+        const total = Math.ceil((startOffset + daysInMonth) / 7) * 7;
+        for (let i = 0; i < total; i++) {
+          const d = new Date(y, m, i - startOffset + 1);
+          cells.push({ date: d, inMonth: d.getMonth() === m });
+        }
+      }
+
+      return cells.map(({ date, inMonth }) => {
+        const key = formatKey(date);
+        const evs = evMap[key] || [];
+        const isToday = key === todayKey;
+        const isPast = date < SYSTEM_TODAY;
+
+        const el = document.createElement(evs.length > 0 && !isPoster ? 'button' : 'div');
+        const cellH = isPoster ? 'h-[50px]' : 'h-[66px]';
+
+        if (evs.length > 0) {
+          const primary = evs[0];
+          const isDayOfPulse = isToday && !isPoster;
+
+          let tileCls = 'cal-tile-night';
+          if (evs.length === 1) {
+            if (primary.special) tileCls = 'cal-tile-special';
+            else if (primary.status === 'tentative') tileCls = 'cal-tile-tentative';
+            else tileCls = primary.slot === '午後' ? 'cal-tile-afternoon' : 'cal-tile-night';
+          } else {
+            tileCls = 'glass-card border-[#E6B34B]/65';
+          }
+
+          el.className = `${!isPoster ? 'tactile' : ''} ${cellH} rounded-xl p-1 flex flex-col justify-between text-left relative overflow-hidden ${tileCls} ${isDayOfPulse ? 'today-event-pulse ring-2 ring-[#E6B34B]' : ''} ${!inMonth ? 'opacity-35' : ''}`;
+
+          if (evs.length === 1) {
+            const ev = evs[0];
+            const shortTitle = ev.title.replace(' by Mosaic Zouk', '').replace('2026 ', '');
+            const slotBadge = isPoster ? (ev.slot === '午後' ? 'Day' : 'Night') : ev.slot;
+            el.innerHTML = `
+              <div class="w-full flex items-center justify-between leading-none">
+                <span class="font-en text-[10px] font-extrabold">${date.getDate()}</span>
+                <span class="text-[7.5px] font-bold px-1 py-0.5 rounded bg-[#151926]/45 text-[#FAF6EC] leading-none">${slotBadge}</span>
+              </div>
+              <span class="w-full text-[8px] font-bold leading-[1.15] overflow-hidden text-ellipsis whitespace-nowrap mt-0.5">${shortTitle}</span>
+              ${ev.special
+                ? '<span class="font-en text-[7px] font-extrabold px-1 rounded bg-[#151926]/60 text-[#E6B34B] self-start leading-tight">★NYE</span>'
+                : (ev.status === 'tentative'
+                  ? '<span class="text-[7px] font-bold px-1 rounded bg-[#151926]/60 text-[#E6B34B] self-start leading-tight">調整中</span>'
+                  : (isDayOfPulse ? '<span class="font-en text-[7px] font-extrabold text-[#FAF6EC] leading-none">★TODAY</span>' : '<span class="h-[6px]"></span>'))
+              }
+            `;
+          } else {
+            // Dual-event stacked badges
+            el.innerHTML = `
+              <div class="w-full flex items-center justify-between leading-none">
+                <span class="font-en text-[10px] font-extrabold">${date.getDate()}</span>
+                <span class="font-en text-[7.5px] font-bold text-[#E6B34B]">×${evs.length}</span>
+              </div>
+              <div class="w-full flex flex-col gap-0.5 mt-auto">
+                ${evs.slice(0, 2).map(ev => {
+                  const bg = ev.slot === '午後' ? 'bg-[#E6B34B] text-[#151926]' : 'bg-[#4DB8B0] text-[#151926]';
+                  const lbl = isPoster ? (ev.slot === '午後' ? 'Day' : 'Night') : ev.slot;
+                  return `<span class="w-full text-[7.5px] font-bold px-1 py-0.5 rounded ${bg} truncate leading-none text-center">${lbl}</span>`;
+                }).join('')}
+              </div>
+            `;
+          }
+
+          if (!isPoster) {
+            el.addEventListener('click', () => openEventSheet(key, evs));
+          }
+        } else {
+          el.className = `${cellH} rounded-xl p-1 flex flex-col items-center justify-start cal-tile-off ${!inMonth ? 'opacity-25' : isPast ? 'opacity-45' : ''} ${isToday ? 'ring-2 ring-[#E6B34B]' : ''}`;
+          el.innerHTML = `
+            <span class="font-en text-[10.5px] font-bold leading-none mt-0.5">${date.getDate()}</span>
+            ${isToday ? '<span class="text-[8px] font-bold text-[#E6B34B] mt-auto leading-none">今日</span>' : ''}
+          `;
+        }
+        return el;
+      });
+    }
+
+    function renderCalendar() {
+      const grid = document.getElementById('calendar-grid');
+      grid.innerHTML = '';
+      buildCalendarCells(false).forEach(c => grid.appendChild(c));
+
+      document.getElementById('month-label').textContent = `${displayMonth.getFullYear()}.${String(displayMonth.getMonth() + 1).padStart(2, '0')}`;
+      const startOfWeek = addDays(SYSTEM_TODAY, -SYSTEM_TODAY.getDay());
+      const endOf4w = addDays(startOfWeek, 27);
+      document.getElementById('calendar-range-label').textContent = currentView === '4w'
+        ? `${startOfWeek.getMonth() + 1}/${startOfWeek.getDate()} – ${endOf4w.getMonth() + 1}/${endOf4w.getDate()}`
+        : `${displayMonth.getFullYear()}年${displayMonth.getMonth() + 1}月`;
+
+      // Sync Status Indicator
+      const mode = EventDataStore.getSourceMode();
+      const statusText = document.getElementById('sync-status-text');
+      const modalBadge = document.getElementById('sync-modal-badge');
+      if (mode === 'sheets' || mode === 'sheets-cached') {
+        statusText.textContent = 'Googleスプレッドシート連携中（自動同期）';
+        modalBadge.textContent = '連携中';
+        modalBadge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#7FB885]/25 text-[#7FB885]';
+      } else {
+        statusText.textContent = '内蔵データ表示中（12月・1月確定スケジュール）';
+        modalBadge.textContent = '内蔵モード';
+        modalBadge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#E6B34B]/20 text-[#E6B34B]';
+      }
+    }
+
+    function renderTodaysPiece() {
+      const targetDate = addDays(SYSTEM_TODAY, pieceDayOffset);
+      const daySeed = Math.floor(targetDate.getTime() / (1000 * 60 * 60 * 24));
+      document.getElementById('daily-piece-date-tag').textContent = formatKey(targetDate).replace(/-/g, '.');
+
+      // 1) Song
+      const song = DAILY_SONGS[daySeed % DAILY_SONGS.length];
+      document.getElementById('daily-song-title').textContent = song.title;
+      document.getElementById('daily-song-artist').textContent = song.artist;
+      document.getElementById('daily-song-link').href = song.url;
+
+      // 2) Fixed 2 Daily Reels (Graceful centered layout when comment is omitted)
+      const i1 = (daySeed * 2) % DAILY_REELS.length;
+      const i2 = (i1 + 1) % DAILY_REELS.length;
+      const picks = [DAILY_REELS[i1], DAILY_REELS[i2]];
+
+      const reelsGrid = document.getElementById('daily-reels-grid');
+      reelsGrid.innerHTML = '';
+      picks.forEach(reel => {
+        const isMosaic = reel.kind === 'mosaic';
+        const hasComment = Boolean(reel.comment && reel.comment.trim());
+        const a = document.createElement('a');
+        a.href = reel.url;
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        a.className = `tactile rounded-xl p-2.5 flex flex-col border min-h-[104px] ${
+          hasComment ? 'justify-between text-left' : 'justify-center items-center text-center gap-1.5'
+        }`;
+        a.style.background = isMosaic ? 'rgba(77, 184, 176, 0.12)' : 'rgba(163, 111, 168, 0.12)';
+        a.style.borderColor = isMosaic ? 'rgba(77, 184, 176, 0.36)' : 'rgba(163, 111, 168, 0.36)';
+
+        const badgeLabel = isMosaic ? 'Mosaic Piece' : 'Respect Pick';
+        const badgeStyle = isMosaic
+          ? 'bg-[#4DB8B0]/25 text-[#4DB8B0] border border-[#4DB8B0]/40'
+          : 'bg-[#A36FA8]/25 text-[#A36FA8] border border-[#A36FA8]/40';
+
+        if (hasComment) {
+          a.innerHTML = `
+            <div>
+              <span class="inline-block font-en text-[8.5px] font-bold px-1.5 py-0.5 rounded-md mb-1 ${badgeStyle}">${badgeLabel}</span>
+              <p class="text-[11px] font-bold leading-snug">${reel.title}</p>
+              <p class="text-[10px] opacity-75 mt-1 leading-snug">${reel.comment}</p>
+            </div>
+            <div class="flex items-center justify-between text-[9.5px] opacity-75 mt-2">
+              <span class="font-en truncate">${reel.creator}</span>
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            </div>
+          `;
+        } else {
+          a.innerHTML = `
+            <span class="inline-block font-en text-[8.5px] font-bold px-2 py-0.5 rounded-full ${badgeStyle}">${badgeLabel}</span>
+            <p class="text-[11px] font-bold leading-snug">${reel.title}</p>
+            <div class="flex items-center gap-1 text-[9.5px] opacity-75">
+              <span class="font-en">${reel.creator}</span>
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            </div>
+          `;
+        }
+        reelsGrid.appendChild(a);
+      });
+
+      // 3) Tip
+      const tip = DAILY_TIPS[daySeed % DAILY_TIPS.length];
+      document.getElementById('daily-tip-category').textContent = tip.category;
+      document.getElementById('daily-tip-text').textContent = tip.text;
+    }
+
+    function renderPocketSection() {
+      const section = document.getElementById('pocket-section');
+      const ctx = getUpcomingContext();
+      const venueKey = ctx.event ? ctx.event.venue : 'studio_socks';
+      const guide = VENUE_GUIDES[venueKey] || VENUE_GUIDES.studio_socks;
+      const doneCount = Object.values(pocketChecked).filter(Boolean).length;
+      const allDone = doneCount === 4;
+
+      section.style.borderColor = ctx.mode === 'dayof'
+        ? 'rgba(230, 179, 75, 0.8)'
+        : ctx.mode === 'eve'
+          ? 'rgba(217, 78, 59, 0.7)'
+          : '';
+
+      const tiles = [
+        { key: 'cash',   icon: '🪙', label: 'Cash',   desc: '受付用の千円札・小銭' },
+        { key: 'feet',   icon: venueKey === 'club_shoes' ? '👟' : '🧦', label: 'Feet', desc: guide.feetTitle },
+        { key: 'fresh',  icon: '👕', label: 'Fresh',  desc: '着替えTシャツ・タオル' },
+        { key: 'breeze', icon: '🌿', label: 'Breeze', desc: 'ミント・ほのかな香り' }
+      ];
+
+      if (!pocketExpanded) {
+        section.innerHTML = `
+          <button id="pocket-toggle-btn" class="tactile w-full flex items-center justify-between gap-2 text-left">
+            <div class="min-w-0">
+              <p class="text-xs font-bold truncate">＋ 心地よく踊るための小箱をあける</p>
+              <p class="text-[10.5px] opacity-65 truncate mt-0.5">${guide.badge}</p>
+            </div>
+            <span class="font-en text-[11px] font-bold px-2.5 py-1 rounded-full shrink-0" style="background: var(--pill-bg);">
+              ${doneCount}/4 ▼
+            </span>
+          </button>
+        `;
+      } else {
+        section.innerHTML = `
+          <div class="flex items-start justify-between gap-2 mb-2">
+            <div class="min-w-0">
+              <div class="flex items-center gap-2 flex-wrap">
+                <h2 class="text-xs font-bold tracking-wide">
+                  ${ctx.mode === 'dayof' ? '✨ 今日の準備の小箱' : ctx.mode === 'eve' ? '🏮 明日の準備の小箱' : '心地よく踊るための小箱'}
+                </h2>
+                ${allDone ? '<span class="font-en text-[9.5px] font-extrabold px-2 py-0.5 rounded-full bg-[#E6B34B] text-[#151926]">✨ Ready!</span>' : ''}
+              </div>
+              <p class="text-[10.5px] opacity-75 mt-0.5 leading-snug">${guide.reassurance}</p>
+            </div>
+            <button id="pocket-toggle-btn" class="tactile shrink-0 px-2.5 py-1 rounded-full text-[10px] font-bold" style="background: var(--pill-bg);">
+              とじる ▲
+            </button>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2 mt-2.5">
+            ${tiles.map((t, idx) => {
+              const lit = pocketChecked[t.key];
+              return `
+                <button data-pocket="${t.key}" data-idx="${idx}" class="tactile rounded-2xl p-3 text-left border flex flex-col gap-1 ${lit ? 'pocket-lit' : ''}" style="background: var(--tile-off-bg); border-color: var(--tile-off-border);">
+                  <div class="flex items-center justify-between w-full">
+                    <span class="font-en text-xs font-extrabold flex items-center gap-1.5">
+                      <span>${t.icon}</span>
+                      <span>${t.label}</span>
+                    </span>
+                    <span class="text-xs">${lit ? '✨' : '○'}</span>
+                  </div>
+                  <span class="text-[10.5px] opacity-75 leading-snug">${t.desc}</span>
+                </button>
+              `;
+            }).join('')}
+          </div>
+        `;
+      }
+
+      document.getElementById('pocket-toggle-btn').addEventListener('click', () => {
+        SoundEngine.playChime(2, 0.25, 0.10);
+        pocketExpanded = !pocketExpanded;
+        renderPocketSection();
+      });
+
+      section.querySelectorAll('[data-pocket]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const key = btn.dataset.pocket;
+          const idx = Number(btn.dataset.idx);
+          pocketChecked[key] = !pocketChecked[key];
+
+          const count = Object.values(pocketChecked).filter(Boolean).length;
+          if (pocketChecked[key]) {
+            if (count === 4) {
+              SoundEngine.playDiscoveryFanfare();
+              launchStainedGlassConfetti(68);
+              section.classList.add('shimmer-celebrate');
+              showToast('✨ All 4 Pocket Tiles Ready!');
+              setTimeout(() => section.classList.remove('shimmer-celebrate'), 1300);
+            } else {
+              const ascScale = [0, 2, 4, 5];
+              SoundEngine.playChime(ascScale[idx], 0.42, 0.13);
+            }
+          } else {
+            SoundEngine.playChime(0, 0.22, 0.08);
+          }
+          renderPocketSection();
+        });
+      });
+    }
+
+    /**
+     * =========================================================================
+     * 8. EXCITING EVENT DETAIL SHEET (TREASURE CHEST REVEAL), SYNC & IG POSTER
+     * =========================================================================
+     */
+    const sheet = document.getElementById('event-sheet');
+    const sheetBackdrop = document.getElementById('sheet-backdrop');
+    const sheetPanel = document.getElementById('sheet-panel');
+
+    function openEventSheet(dateKey, evs) {
+      // Nintendo-style warm treasure-chest reveal audio & light burst
+      SoundEngine.playTreasureReveal();
+
+      const burst = document.getElementById('sheet-burst-ring');
+      burst.classList.remove('treasure-burst-ring');
+      void burst.offsetWidth; // trigger reflow
+      burst.classList.add('treasure-burst-ring');
+
+      const d = new Date(dateKey + 'T00:00:00');
+      document.getElementById('sheet-date-heading').textContent = `${d.getFullYear()}.${d.getMonth() + 1}.${d.getDate()} (${WDAYS_EN[d.getDay()]})`;
+
+      const days = diffDays(SYSTEM_TODAY, d);
+      const badge = document.getElementById('sheet-countdown-badge');
+      if (days === 0) badge.textContent = '✨ TODAY!';
+      else if (days === 1) badge.textContent = '🏮 明日開催';
+      else if (days > 1) badge.textContent = `あと${days}日`;
+      else badge.textContent = '開催済';
+
+      const listEl = document.getElementById('sheet-events-list');
+      listEl.innerHTML = evs.map(ev => {
+        const guide = VENUE_GUIDES[ev.venue] || VENUE_GUIDES.tbd;
+        const slotBg = ev.slot === '午後' ? 'bg-[#E6B34B] text-[#151926]' : 'bg-[#4DB8B0] text-[#151926]';
+        return `
+          <div class="rounded-2xl p-3.5 bg-white/5 border ${ev.special ? 'border-[#E6B34B]/70' : 'border-white/10'}">
+            <div class="flex items-center gap-1.5 flex-wrap mb-2">
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${slotBg}">${ev.slot} ・ ${ev.place}</span>
+              ${ev.special ? '<span class="font-en px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-[#E6B34B] text-[#151926]">★ SPECIAL</span>' : ''}
+              ${ev.status === 'tentative' ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold border border-dashed border-[#E6B34B] text-[#E6B34B]">詳細調整中</span>' : ''}
+            </div>
+            <h3 class="text-base font-extrabold mb-1.5 leading-snug">${ev.title}</h3>
+            <div class="rounded-xl p-2 bg-black/25 border border-white/10 mb-2.5">
+              <p class="text-[10.5px] font-bold text-[#4DB8B0]">📍 ${guide.badge}</p>
+              <p class="text-[10.5px] opacity-80 mt-0.5 leading-snug">${guide.reassurance}</p>
+            </div>
+            ${ev.note ? `<p class="text-xs opacity-85 leading-relaxed mb-3.5">${ev.note}</p>` : ''}
+            ${ev.status === 'tentative'
+              ? '<div class="w-full py-2.5 rounded-xl bg-white/10 text-center text-xs font-bold opacity-60">詳細準備中</div>'
+              : `<a href="${ev.fb}" target="_blank" rel="noopener noreferrer" class="tactile w-full py-3 rounded-xl bg-[#E6B34B] text-[#151926] font-bold text-xs flex items-center justify-center gap-1.5 shadow-lg">
+                   <span>Facebookイベントを開く</span>
+                   <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                 </a>`
+            }
+          </div>
+        `;
+      }).join('');
+
+      sheet.classList.remove('hidden');
+      sheet.classList.add('flex');
+      requestAnimationFrame(() => {
+        sheetBackdrop.style.opacity = '1';
+        sheetPanel.style.transform = 'translateY(0)';
+      });
+    }
+
+    function closeEventSheet() {
+      sheetBackdrop.style.opacity = '0';
+      sheetPanel.style.transform = 'translateY(100%)';
+      setTimeout(() => {
+        sheet.classList.add('hidden');
+        sheet.classList.remove('flex');
+      }, 280);
+    }
+
+    /**
+     * =========================================================================
+     * 9. ATMOSPHERE, SEASONAL SYNC & ALL INTERACTION BINDINGS
+     * =========================================================================
+     */
+    function applyAtmosphere(mode, withSound = false) {
+      document.body.setAttribute('data-atmosphere', mode);
+      const iconEl = document.getElementById('atmosphere-icon');
+      if (mode === 'night') {
+        iconEl.innerHTML = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+      } else if (mode === 'evening') {
+        iconEl.innerHTML = '<path d="M17 18a5 5 0 0 0-10 0"/><line x1="12" y1="9" x2="12" y2="2"/><line x1="4.22" y1="10.22" x2="5.64" y2="11.64"/><line x1="1" y1="18" x2="3" y2="18"/><line x1="21" y1="18" x2="23" y2="18"/><line x1="18.36" y1="11.64" x2="19.78" y2="10.22"/><line x1="23" y1="22" x2="1" y2="22"/>';
+      } else {
+        iconEl.innerHTML = '<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>';
+      }
+      if (withSound) {
+        const pitchMap = { morning: 5, day: 4, evening: 2, night: 0 };
+        SoundEngine.playChime(pitchMap[mode], 0.42, 0.12);
+      }
+    }
+
+    function applySeasonalOverlay() {
+      const activeSeason = simSeason === 'auto' ? SeasonalEngine.detectSeason(SYSTEM_TODAY) : simSeason;
+      SeasonalEngine.render(activeSeason);
+    }
+
+    function syncOwnerPreviewPills() {
+      document.querySelectorAll('#sim-timing-pills button').forEach(btn => {
+        const active = btn.dataset.simTiming === simTiming;
+        btn.className = `tactile px-2.5 py-1 rounded-full text-[10px] font-bold ${active ? 'bg-[#E6B34B] text-[#151926]' : 'opacity-65'}`;
+      });
+      document.querySelectorAll('#sim-season-pills button').forEach(btn => {
+        const active = btn.dataset.simSeason === simSeason;
+        btn.className = `tactile px-2.5 py-1 rounded-full text-[10px] font-bold ${active ? 'bg-[#4DB8B0] text-[#151926]' : 'opacity-65'}`;
+      });
+    }
+
+    function refreshAll() {
+      const ctx = getUpcomingContext();
+      if (ctx.mode === 'eve' || ctx.mode === 'dayof') {
+        pocketExpanded = true;
+      }
+      renderSpotlightBanner();
+      renderCalendar();
+      renderPocketSection();
+      applySeasonalOverlay();
+      syncOwnerPreviewPills();
+    }
+
+    function bindEvents() {
+      // Mute Toggle
+      document.getElementById('mute-btn').addEventListener('click', () => {
+        const muted = SoundEngine.toggleMute();
+        if (muted) stopGroove();
+        document.getElementById('mute-icon').innerHTML = muted
+          ? '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/>'
+          : '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>';
+      });
+
+      // Atmosphere Cycle
+      document.getElementById('atmosphere-btn').addEventListener('click', () => {
+        atmosphereIdx = (atmosphereIdx + 1) % ATMOSPHERES.length;
+        applyAtmosphere(ATMOSPHERES[atmosphereIdx], true);
+      });
+
+      // Easter Egg: Rapid 5x MZ Emblem Tap -> "Star Mode" 6s Celebration
+      document.getElementById('mz-emblem-btn').addEventListener('click', () => {
+        SoundEngine.playChime(emblemTaps % 6, 0.25, 0.10);
+        emblemTaps++;
+        clearTimeout(emblemResetTimer);
+        if (emblemTaps >= 5) {
+          emblemTaps = 0;
+          document.body.classList.add('star-mode-active');
+          SoundEngine.playStarModeMelody();
+          launchStainedGlassConfetti(16);
+          showToast('⭐ STAR MODE ACTIVATED!');
+          setTimeout(() => document.body.classList.remove('star-mode-active'), 6000);
+        } else {
+          emblemResetTimer = setTimeout(() => { emblemTaps = 0; }, 1100);
+        }
+      });
+
+      // 12-Polygon Mosaic Bar Interactions + Hidden Easter Eggs
+      allMosaicTiles.forEach(tile => {
+        tile.addEventListener('click', () => {
+          const id = Number(tile.dataset.tile);
+          const note = Number(tile.dataset.note);
+          const hit = tile.dataset.zouk;
+
+          flashMosaicTile(tile, 280);
+          if (kalimbaMode) {
+            SoundEngine.playChime(note, 0.48, 0.14);
+          } else {
+            SoundEngine.playZoukHit(hit);
+          }
+
+          // Easter Egg 1: 5+ Distinct Tiles Tapped
+          distinctTilesTapped.add(id);
+          if (distinctTilesTapped.size >= 5 && !fiveTilesUnlocked) {
+            fiveTilesUnlocked = true;
+            triggerBannerShimmer();
+            SoundEngine.playDiscoveryFanfare();
+            showToast('✨ Stained Glass Resonance!');
+          }
+
+          // Easter Egg 2: Left-to-Right Rainbow Sweep (4 ascending tile IDs)
+          recentTileIds.push(id);
+          if (recentTileIds.length > 4) recentTileIds.shift();
+          if (
+            recentTileIds.length === 4 &&
+            recentTileIds[0] < recentTileIds[1] &&
+            recentTileIds[1] < recentTileIds[2] &&
+            recentTileIds[2] < recentTileIds[3] &&
+            (recentTileIds[3] - recentTileIds[0]) >= 5
+          ) {
+            recentTileIds = [];
+            allMosaicTiles.forEach((t, i) => setTimeout(() => flashMosaicTile(t, 260), i * 36));
+            SoundEngine.playDiscoveryFanfare();
+            showToast('🌈 Rainbow Mosaic Sweep!');
+          }
+        });
+      });
+
+      // Audio Controls
+      document.getElementById('groove-play-btn').addEventListener('click', () => {
+        if (grooveTimer) stopGroove();
+        else startGroove();
+      });
+
+      document.getElementById('groove-pattern-btn').addEventListener('click', (e) => {
+        patternIdx = (patternIdx + 1) % GROOVE_PATTERNS.length;
+        e.currentTarget.textContent = GROOVE_PATTERNS[patternIdx].name;
+        SoundEngine.playZoukHit('ponHigh');
+      });
+
+      document.getElementById('kit-btn').addEventListener('click', (e) => {
+        e.currentTarget.textContent = SoundEngine.cycleKit();
+      });
+
+      document.getElementById('tempo-btn').addEventListener('click', (e) => {
+        bpm = bpm === 74 ? 62 : 74;
+        e.currentTarget.textContent = String(bpm);
+        SoundEngine.playChime(bpm === 74 ? 4 : 2, 0.22, 0.10);
+        if (grooveTimer) startGroove();
+      });
+
+      document.getElementById('kalimba-btn').addEventListener('click', (e) => {
+        kalimbaMode = !kalimbaMode;
+        if (kalimbaMode) {
+          stopGroove();
+          e.currentTarget.classList.add('bg-[#E6B34B]', 'text-[#151926]', 'opacity-100');
+          e.currentTarget.classList.remove('opacity-75');
+          SoundEngine.playChime(5, 0.36, 0.12);
+        } else {
+          e.currentTarget.classList.remove('bg-[#E6B34B]', 'text-[#151926]', 'opacity-100');
+          e.currentTarget.classList.add('opacity-75');
+          SoundEngine.playZoukHit('boom');
+        }
+      });
+
+      // Calendar View Switcher & Month Nav
+      const v4Btn = document.getElementById('view-4w-btn');
+      const vmBtn = document.getElementById('view-month-btn');
+      const monthNav = document.getElementById('month-nav');
+
+      v4Btn.addEventListener('click', () => {
+        if (currentView === '4w') return;
+        currentView = '4w';
+        SoundEngine.playGlassClink(false);
+        v4Btn.className = 'tactile px-2.5 py-1 rounded-full text-[11px] font-bold bg-[#E6B34B] text-[#151926] shadow-sm whitespace-nowrap';
+        vmBtn.className = 'tactile px-2.5 py-1 rounded-full text-[11px] font-bold opacity-70 whitespace-nowrap';
+        monthNav.classList.add('hidden');
+        monthNav.classList.remove('flex');
+        renderCalendar();
+      });
+
+      vmBtn.addEventListener('click', () => {
+        if (currentView === 'month') return;
+        currentView = 'month';
+        SoundEngine.playGlassClink(true);
+        vmBtn.className = 'tactile px-2.5 py-1 rounded-full text-[11px] font-bold bg-[#E6B34B] text-[#151926] shadow-sm whitespace-nowrap';
+        v4Btn.className = 'tactile px-2.5 py-1 rounded-full text-[11px] font-bold opacity-70 whitespace-nowrap';
+        monthNav.classList.remove('hidden');
+        monthNav.classList.add('flex');
+        renderCalendar();
+      });
+
+      document.getElementById('prev-month-btn').addEventListener('click', () => {
+        displayMonth = new Date(displayMonth.getFullYear(), displayMonth.getMonth() - 1, 1);
+        SoundEngine.playGlassClink(false);
+        renderCalendar();
+      });
+
+      document.getElementById('next-month-btn').addEventListener('click', () => {
+        displayMonth = new Date(displayMonth.getFullYear(), displayMonth.getMonth() + 1, 1);
+        SoundEngine.playGlassClink(true);
+        renderCalendar();
+      });
+
+      // Event Sheet Close
+      sheetBackdrop.addEventListener('click', closeEventSheet);
+      document.getElementById('sheet-close-btn').addEventListener('click', () => {
+        SoundEngine.playChime(0, 0.2, 0.08);
+        closeEventSheet();
+      });
+
+      // Sync Modal
+      const syncModal = document.getElementById('sync-modal');
+      document.getElementById('sync-info-btn').addEventListener('click', () => {
+        SoundEngine.playChime(3, 0.28, 0.10);
+        syncModal.classList.remove('hidden');
+        syncModal.classList.add('flex');
+      });
+      const closeSync = () => {
+        syncModal.classList.add('hidden');
+        syncModal.classList.remove('flex');
+      };
+      document.getElementById('sync-backdrop').addEventListener('click', closeSync);
+      document.getElementById('sync-close-btn').addEventListener('click', closeSync);
+      document.getElementById('sync-refresh-btn').addEventListener('click', () => {
+        SoundEngine.playChime(5, 0.3, 0.11);
+        EventDataStore.load(true, () => {
+          refreshAll();
+          showToast('🔄 スケジュールを再読込しました');
+        });
+        closeSync();
+      });
+
+      // IG 4:5 Poster Mode
+      const igOverlay = document.getElementById('ig-mode-overlay');
+      document.getElementById('ig-mode-btn').addEventListener('click', () => {
+        SoundEngine.playChime(5, 0.35, 0.12);
+        const months = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
+        document.getElementById('ig-schedule-subtitle').textContent = currentView === '4w'
+          ? 'NEXT 4 WEEKS · TOKYO'
+          : `${months[displayMonth.getMonth()]} ${displayMonth.getFullYear()} · TOKYO`;
+        const igGrid = document.getElementById('ig-calendar-grid');
+        igGrid.innerHTML = '';
+        buildCalendarCells(true).forEach(c => igGrid.appendChild(c));
+        igOverlay.classList.remove('hidden');
+        igOverlay.classList.add('flex');
+      });
+
+      document.getElementById('ig-exit-btn').addEventListener('click', () => {
+        SoundEngine.playChime(2, 0.24, 0.09);
+        igOverlay.classList.add('hidden');
+        igOverlay.classList.remove('flex');
+      });
+
+      // Discreet Owner Preview Drawer
+      document.getElementById('owner-drawer-toggle').addEventListener('click', () => {
+        const body = document.getElementById('owner-drawer-body');
+        const arrow = document.getElementById('owner-drawer-arrow');
+        const isHidden = body.classList.contains('hidden');
+        body.classList.toggle('hidden');
+        arrow.textContent = isHidden ? '▲' : '▼';
+        SoundEngine.playChime(isHidden ? 3 : 1, 0.22, 0.09);
+      });
+
+      document.querySelectorAll('#sim-timing-pills button').forEach(btn => {
+        btn.addEventListener('click', () => {
+          simTiming = btn.dataset.simTiming;
+          pocketExpanded = simTiming === 'eve-studio' || simTiming === 'eve-club' || simTiming === 'dayof';
+          if (simTiming === 'dayof') SoundEngine.playDiscoveryFanfare();
+          else SoundEngine.playChime(3, 0.25, 0.10);
+          refreshAll();
+        });
+      });
+
+      document.querySelectorAll('#sim-season-pills button').forEach(btn => {
+        btn.addEventListener('click', () => {
+          simSeason = btn.dataset.simSeason;
+          SoundEngine.playChime(4, 0.25, 0.10);
+          applySeasonalOverlay();
+          syncOwnerPreviewPills();
+        });
+      });
+
+      document.getElementById('next-piece-preview-btn').addEventListener('click', () => {
+        pieceDayOffset++;
+        SoundEngine.playChime(3, 0.3, 0.11);
+        renderTodaysPiece();
+      });
+    }
+
+    // Initialize PWA
+    (function init() {
+      document.getElementById('today-date-label').textContent =
+        `${SYSTEM_TODAY.getFullYear()}年${SYSTEM_TODAY.getMonth() + 1}月${SYSTEM_TODAY.getDate()}日 (${WDAYS_JP[SYSTEM_TODAY.getDay()]})`;
+
+      applyAtmosphere(ATMOSPHERES[atmosphereIdx], false);
+      bindEvents();
+      renderTodaysPiece();
+      refreshAll();
+
+      // Load live CSV if DATA_CONFIG.eventsCsvUrl is configured
+      EventDataStore.load(false, () => refreshAll());
+    })();
+  </script>
+</body>
+</html>
