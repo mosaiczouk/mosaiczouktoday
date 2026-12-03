@@ -15,7 +15,7 @@
 #### コピペ用コード（フッター等に貼り付けてご使用ください）
 ```html
 <p>
-  System by <a href="https://github.com" target="_blank" rel="noopener noreferrer">mosaiczouk</a> 
-  (<a href="https://instagram.com" target="_blank" rel="noopener noreferrer">Instagram</a>)
+  System by <a href="https://github.com/mosaiczouk/" target="_blank" rel="noopener noreferrer">MosaicZouk</a> 
+  (<a href="https://instagram.com/mosaiczouk/" target="_blank" rel="noopener noreferrer">Instagram</a>)
 </p>
 ```
