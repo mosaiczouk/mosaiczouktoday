@@ -9,8 +9,8 @@
 ### 利用条件（必須）
 このシステムやコードを使用してWebサイト・アプリを公開する場合は、**フッターやAboutページなど、ユーザーの目に見える場所**に以下のリンクを必ず設置してください。
 
-* **GitHub**: https://github.com
-* **Instagram**: https://instagram.com
+* **GitHub**: https://github.com/mosaiczouk/
+* **Instagram**: https://instagram.com/mosaiczouk/
 
 #### コピペ用コード（フッター等に貼り付けてご使用ください）
 ```html
