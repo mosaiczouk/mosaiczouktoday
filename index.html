@@ -611,6 +611,7 @@
       <!-- Rendered dynamically -->
     </section>
 
+    
     <!-- ==========================================================
          7. DISCREET OWNER PREVIEW DRAWER (COLLAPSED BY DEFAULT)
          ========================================================== -->
@@ -651,6 +652,7 @@
       </div>
     </footer>
 
+    
   </div>
 
   <!-- ==================== EXCITING TREASURE-CHEST EVENT DETAIL SHEET ==================== -->
@@ -776,7 +778,7 @@
     const DATA_CONFIG = {
       // ★ Googleスプレッドシートを「ウェブに公開（CSV）」したURLを貼ると自動同期に切り替わります。
       // 空文字 '' のままなら、すぐ下の DEFAULT_EVENTS が即座に表示されます。
-      eventsCsvUrl: '',
+      eventsCsvUrl: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSSAvCPSWozp5mxSXdHnL7WB95-W7isHDkWHOGTDngmHCQWRSyVvNVppPdzU5EBYMc3niqAmphBXr1f/pub?gid=0&single=true&output=csv',
       cacheKey: 'mosaic_zouk_events_cache_v1',
       cacheTtlMs: 60 * 60 * 1000 // 1時間キャッシュ（Stale-While-Revalidate方式）
     };
@@ -886,25 +888,39 @@
 
     // 日替わりピース（同じ日に開けば全ユーザー共通の内容が表示される）
     const DAILY_SONGS = [
-      { title: 'Respira (Brazilian Zouk Mix)', artist: 'Kaysha / DJ Kakah Selection', url: 'https://www.youtube.com/results?search_query=Respira+Kaysha+Brazilian+Zouk' },
-      { title: 'Saudade Slow Flow (Acoustic Zouk)', artist: 'Zouk Vibes Studio', url: 'https://www.youtube.com/results?search_query=Brazilian+Zouk+Acoustic+Slow+Flow' },
-      { title: 'Noite de Abraço (Smooth Zouk Mix)', artist: 'Rio to Tokyo Zouk', url: 'https://www.youtube.com/results?search_query=Brazilian+Zouk+Smooth+Mix' },
-      { title: 'Vem Dançar (Midnight Zouk Edit)', artist: 'DJ Mafie Zouker Selection', url: 'https://www.youtube.com/results?search_query=DJ+Mafie+Zouker+Brazilian+Zouk' }
+      { title: 'Estilo Tropical', artist: 'DJ Kakah, N E D & ItsArchie', url: 'https://www.youtube.com/watch?v=AuPgbQEP3yM' },
+      { title: 'Still I Fall', artist: 'DJ Kakah', url: 'https://www.youtube.com/watch?v=N-iNQ__ZibY' },
+      // { title: 'Noite de Abraço (Smooth Zouk Mix)', artist: 'Rio to Tokyo Zouk', url: 'https://www.youtube.com/results?search_query=Brazilian+Zouk+Smooth+Mix' },
+      // { title: 'Vem Dançar (Midnight Zouk Edit)', artist: 'DJ Mafie Zouker Selection', url: 'https://www.youtube.com/results?search_query=DJ+Mafie+Zouker+Brazilian+Zouk' }
+      
+      // { title: 'Saudade Slow Flow (Acoustic Zouk)', artist: 'Zouk Vibes Studio', url: 'https://www.youtube.com/results?search_query=Brazilian+Zouk+Acoustic+Slow+Flow' },
+      // { title: 'Noite de Abraço (Smooth Zouk Mix)', artist: 'Rio to Tokyo Zouk', url: 'https://www.youtube.com/results?search_query=Brazilian+Zouk+Smooth+Mix' },
+      // { title: 'Vem Dançar (Midnight Zouk Edit)', artist: 'DJ Mafie Zouker Selection', url: 'https://www.youtube.com/results?search_query=DJ+Mafie+Zouker+Brazilian+Zouk' }
     ];
 
     const DAILY_REELS = [
-      { kind: 'mosaic', title: '呼吸が重なるアブラッソ', creator: '@mosaiczouk', comment: '', url: 'https://www.instagram.com/reels/' },
-      { kind: 'respect', title: 'Slow Flow Musicality', creator: '@robinson_larissa', comment: '0:08の間の取り方が最高に心地いい。', url: 'https://www.instagram.com/reels/' },
-      { kind: 'respect', title: 'Basic Only Groove', creator: '@zouk_flow_lab', comment: '', url: 'https://www.instagram.com/reels/' },
-      { kind: 'mosaic', title: '木曜Zouk Heavenの空気感', creator: '@mosaiczouk', comment: '力まないリードの心地よさを体感。', url: 'https://www.instagram.com/reels/' },
-      { kind: 'respect', title: 'Gentle Weight Transfer', creator: '@brazilianzouk_jp', comment: '', url: 'https://www.instagram.com/reels/' },
-      { kind: 'mosaic', title: '音遊びの小さなヒント', creator: '@mosaiczouk', comment: 'ブレイクを2人で待つ楽しさ。', url: 'https://www.instagram.com/reels/' }
+      
+      // { kind: 'mosaic', title: '呼吸が重なるアブラッソ', creator: '@mosaiczouk', comment: '', url: 'https://www.instagram.com/reels/' },
+      // { kind: 'respect', title: 'Slow Flow Musicality', creator: '@robinson_larissa', comment: '0:08の間の取り方が最高に心地いい。', url: 'https://www.instagram.com/reels/' },
+      // { kind: 'respect', title: 'Basic Only Groove', creator: '@zouk_flow_lab', comment: '', url: 'https://www.instagram.com/reels/' },
+      // { kind: 'mosaic', title: '木曜Zouk Heavenの空気感', creator: '@mosaiczouk', comment: '力まないリードの心地よさを体感。', url: 'https://www.instagram.com/reels/' },
+      
+      { kind: 'respect', title: 'Bonus Variation', creator: '@marcksilva20_', comment: 'Marckによる、LeaderのBonus Variation!Cool!', url: 'https://www.instagram.com/reel/DfXhSH-uwM_/' },
+      
+      { kind: 'mosaic', title: 'Birthday Roda音遊びの小さなヒント', creator: '@mosaiczouk', comment: '誕生日やアーティストを回る際は、Roda,円陣を組んで、代わる代わる踊ります。周りの人たちもソルチーニョをして踊ります。', url: 'https://www.instagram.com/ryoaidanca/reel/DgVtm-hzLtO/' }
+      
+      // { kind: 'mosaic', title: '呼吸が重なるアブラッソ', creator: '@mosaiczouk', comment: '', url: 'https://www.instagram.com/reels/' },
+      // { kind: 'respect', title: 'Slow Flow Musicality', creator: '@robinson_larissa', comment: '0:08の間の取り方が最高に心地いい。', url: 'https://www.instagram.com/reels/' },
+      // { kind: 'respect', title: 'Basic Only Groove', creator: '@zouk_flow_lab', comment: '', url: 'https://www.instagram.com/reels/' },
+      // { kind: 'mosaic', title: '木曜Zouk Heavenの空気感', creator: '@mosaiczouk', comment: '力まないリードの心地よさを体感。', url: 'https://www.instagram.com/reels/' },
+      // { kind: 'respect', title: 'Gentle Weight Transfer', creator: '@brazilianzouk_jp', comment: '', url: 'https://www.instagram.com/reels/' },
+      // { kind: 'mosaic', title: '音遊びの小さなヒント', creator: '@mosaiczouk', comment: 'ブレイクを2人で待つ楽しさ。', url: 'https://www.instagram.com/reels/' }
     ];
 
     const DAILY_TIPS = [
       { category: 'Basic', text: 'Energyステップの前にするものってなんだっけ？う〜ん' },
       { category: '学びとパーティ', text: 'パーティでは、「上手に踊ろう」を一度手放して、今日は音楽のベース音だけを足裏で味わってみる。シンプルが一番心地いい日もあります。' },
-      { category: '音遊び', text: '相手によって違うことが、不快に感じることもあるかもしれない。でも、その相手によって違うことこそ、ペアダンスの楽しさの一つだよ！小さな変化に気づき合うのがペアダンスの醍醐味です。' },
+      { category: '音遊び', text: '相手によって違うことが、不満に感じることもあるかもしれない。でも、その相手によって違うことこそ、ペアダンスの楽しさの一つだよ！小さな変化に気づき合うのがペアダンスの醍醐味です。' },
       { category: 'フロアの魔法', text: 'うまく伝わらない、うまく受け取れない。まずは自分の足で立っていることに意識を向けてみよう！しっかり立っていると、あら不思議。「お互いが楽に立っていられる場所」を探すこと。安心感を生みます。' }
       // { category: 'Basic', text: 'Energyステップの前にするものってなんだっけ？う〜ん最初の一歩を踏み出す前に、相手と1回だけ同じタイミングで息を吐いてみる。それだけでホールドの温度がふっと変わります。' },
       // { category: 'メンパ', text: '「上手に踊ろう」を一度手放して、今日は音楽のベース音だけを足裏で味わってみる。シンプルが一番心地いい日もあります。' },
